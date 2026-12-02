@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 早报 · 2026-12-03 — 全球人工智能情报日报</title>
+<meta name="description" content="2026-12-03 AI 早报：AWS 与 Anthropic 首次支持 Claude 本地部署：AI Factories 与 Bedrock 双通道上线，Claude Managed Agents for Amazon Bedrock 同步发布，Nitro v7 硬件隔离使供应商无法接触企业数据、Google 发布 Gemini 4 Live 与 Gemini 4 Live Translate：官方称响应速度为上一代三倍，新��「proactive video」可分析实时摄像头画面并主动告警、OpenAI 将 Dots agent 开放至 ChatGPT Plus 全球用户：官方称 Plus、Pro、Business Standard、Business Premium 全部可用，EEA／英国／瑞士同步开放；据 The Verge，Dots 每月价格下降 80 美元、Bernie Sanders 在参议院宣布 AI 为「国家紧急状态」，要求国会采取行动；同期黄仁勋已连续作证近 12 小时 等 29 条已核实动态与线索雷达。">
+<style>
+:root{
+  --bg:#070a12; --bg2:#0b1020; --panel:rgba(255,255,255,.045); --panel2:rgba(255,255,255,.028);
+  --line:rgba(255,255,255,.10); --line2:rgba(255,255,255,.06);
+  --tx:#e8ecf6; --tx2:#a8b2c8; --tx3:#6f7b93;
+  --cy:#4de3ff; --vi:#a97bff; --pk:#ff77c8; --gr:#5df2a0; --am:#ffca6b; --rd:#ff7a7a;
+  --grad:linear-gradient(115deg,var(--cy),var(--vi) 48%,var(--pk));
+  --r:16px; --sh:0 18px 50px -24px rgba(0,0,0,.9);
+  --mono:"SFMono-Regular",ui-monospace,Menlo,Consolas,"Liberation Mono",monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",Roboto,Helvetica,Arial,sans-serif;
+  --serif:"Noto Serif SC","Songti SC",Georgia,"Times New Roman",serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+    radial-gradient(1100px 640px at 12% -8%,rgba(77,227,255,.16),transparent 60%),
+    radial-gradient(1000px 620px at 92% 4%,rgba(169,123,255,.15),transparent 62%),
+    radial-gradient(900px 600px at 50% 108%,rgba(255,119,200,.09),transparent 60%),
+    var(--bg);
+  color:var(--tx);font-family:var(--sans);line-height:1.72;
+  -webkit-font-smoothing:antialiased;letter-spacing:.005em;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;
+  background-image:linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px);
+  background-size:64px 64px;mask-image:radial-gradient(1100px 700px at 50% 0%,#000,transparent 78%);
+}
+.wrap{position:relative;z-index:1;max-width:1280px;margin:0 auto;padding:0 28px 90px}
+
+/* ---------- masthead ---------- */
+.mast{padding:64px 0 30px;border-bottom:1px solid var(--line2);margin-bottom:34px}
+.kicker{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--cy);margin-bottom:18px}
+.kicker::before{content:"";width:26px;height:1px;background:var(--grad)}
+h1{
+  margin:0 0 14px;font-family:var(--serif);font-weight:800;line-height:1.06;letter-spacing:-.02em;
+  font-size:clamp(38px,6.2vw,80px);background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.sub{color:var(--tx2);font-size:clamp(15px,1.5vw,18px);max-width:78ch;margin:0 0 22px}
+.meta{display:flex;flex-wrap:wrap;gap:9px}
+.chip{
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;color:var(--tx2);
+  background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px 13px;backdrop-filter:blur(8px);
+}
+.chip b{color:var(--tx);font-weight:600}
+.chip.live{border-color:rgba(93,242,160,.4);color:var(--gr)}
+.chip.live::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--gr);margin-right:7px;vertical-align:1px;box-shadow:0 0 0 3px rgba(93,242,160,.16)}
+
+/* ---------- stat strip ---------- */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:26px 0 40px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;backdrop-filter:blur(10px);box-shadow:var(--sh)}
+.stat .n{font-family:var(--mono);font-size:30px;font-weight:700;line-height:1;letter-spacing:-.02em}
+.stat .l{margin-top:7px;font-size:12.5px;color:var(--tx3);letter-spacing:.06em}
+.stat.c1 .n{color:var(--cy)}.stat.c2 .n{color:var(--vi)}.stat.c3 .n{color:var(--pk)}.stat.c4 .n{color:var(--gr)}
+
+/* ---------- layout ---------- */
+.grid{display:grid;grid-template-columns:250px minmax(0,1fr);gap:42px;align-items:start}
+nav.toc{position:sticky;top:22px;font-size:13px}
+nav.toc .lbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.22em;color:var(--tx3);text-transform:uppercase;margin-bottom:12px}
+nav.toc a{display:block;color:var(--tx2);text-decoration:none;padding:6px 0 6px 13px;border-left:1px solid var(--line);transition:.18s}
+nav.toc a:hover{color:var(--cy);border-left-color:var(--cy);padding-left:16px}
+nav.toc a span{font-family:var(--mono);color:var(--tx3);font-size:11px;margin-right:8px}
+
+/* ---------- sections ---------- */
+section{margin-bottom:56px;scroll-margin-top:20px}
+.sec-h{display:flex;align-items:baseline;gap:14px;margin-bottom:22px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.sec-h .no{font-family:var(--mono);font-size:12px;color:var(--cy);letter-spacing:.14em}
+.sec-h h2{margin:0;font-family:var(--serif);font-size:clamp(23px,3vw,31px);letter-spacing:-.01em}
+.sec-h .cnt{margin-left:auto;font-family:var(--mono);font-size:11.5px;color:var(--tx3)}
+
+/* ---------- article ---------- */
+article{
+  background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:var(--r);
+  padding:26px 28px 22px;margin-bottom:18px;box-shadow:var(--sh);transition:.22s;position:relative;overflow:hidden;
+}
+article::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--grad);opacity:.75}
+article:hover{border-color:rgba(255,255,255,.19);transform:translateY(-2px)}
+.a-h{display:flex;gap:13px;align-items:flex-start;margin-bottom:4px}
+.a-n{font-family:var(--mono);font-size:26px;font-weight:700;color:transparent;background:var(--grad);-webkit-background-clip:text;background-clip:text;line-height:1.15;min-width:34px}
+article h3{margin:0;font-size:clamp(17px,1.9vw,21.5px);line-height:1.44;letter-spacing:-.005em;font-weight:700}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 0}
+.tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;padding:3px 9px;border-radius:5px;border:1px solid var(--line);color:var(--tx3)}
+.tag.ok{border-color:rgba(93,242,160,.45);color:var(--gr);background:rgba(93,242,160,.08)}
+.tag.cross{border-color:rgba(77,227,255,.45);color:var(--cy);background:rgba(77,227,255,.08)}
+.tag.pend{border-color:rgba(255,202,107,.42);color:var(--am);background:rgba(255,202,107,.07)}
+.lede{
+  margin:16px 0 0;font-family:var(--serif);font-size:16.4px;line-height:1.86;color:#eef2fb;
+  border-left:2px solid rgba(169,123,255,.45);padding-left:17px;
+}
+.lede::first-letter{font-size:1.05em}
+.body{margin-top:16px;color:var(--tx2);font-size:14.6px}
+.body p{margin:0 0 12px}
+.body p:last-child{margin-bottom:0}
+.body strong{color:var(--tx);font-weight:650}
+.body ul{margin:10px 0 14px;padding-left:20px}
+.body li{margin-bottom:8px}
+.body li::marker{color:var(--cy)}
+.callout{
+  margin:16px 0 4px;padding:15px 17px;border-radius:12px;border:1px solid rgba(77,227,255,.22);
+  background:linear-gradient(135deg,rgba(77,227,255,.08),rgba(169,123,255,.06));
+}
+.callout .ct{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;color:var(--cy);text-transform:uppercase;margin-bottom:9px}
+table{width:100%;border-collapse:collapse;margin:14px 0 6px;font-size:13.6px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line2)}
+th{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--tx3);text-transform:uppercase;font-weight:500}
+td{color:var(--tx2)}
+td:first-child{color:var(--tx)}
+tbody tr:hover{background:rgba(255,255,255,.028)}
+.links{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line2);display:flex;flex-direction:column;gap:7px}
+.lk{font-family:var(--mono);font-size:12.3px;line-height:1.5;word-break:break-all}
+.lk .lt{color:var(--tx3);margin-right:8px;letter-spacing:.04em}
+.lk a{color:var(--cy);text-decoration:none;border-bottom:1px solid rgba(77,227,255,.3);transition:.16s}
+.lk a:hover{color:var(--pk);border-bottom-color:var(--pk)}
+
+/* ---------- overview ---------- */
+.ov{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:12px}
+.ovc{
+  background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:16px 17px;text-decoration:none;display:block;transition:.2s;
+}
+.ovc:hover{border-color:rgba(77,227,255,.42);transform:translateY(-2px);background:rgba(77,227,255,.05)}
+.ovc .top{display:flex;align-items:center;gap:9px;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--tx3);margin-bottom:8px}
+.ovc .num{color:var(--cy);font-weight:700}
+.ovc .cat{color:var(--vi)}
+.ovc h4{margin:0;font-size:14.6px;line-height:1.5;color:var(--tx);font-weight:600}
+
+/* ---------- tracking ---------- */
+.track{position:relative;padding-left:26px}
+.track::before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:1px;background:var(--line)}
+.ti{margin-bottom:20px;position:relative}
+.ti::before{content:"";position:absolute;left:-23px;top:8px;width:9px;height:9px;border-radius:50%;background:var(--grad);box-shadow:0 0 0 4px rgba(169,123,255,.13)}
+.ti .h{font-weight:700;font-size:15.4px;margin-bottom:5px}
+.ti .p{color:var(--tx2);font-size:14px}
+.ti .p b{color:var(--tx2)}
+.ti .nxt{color:var(--am);font-size:13.4px;margin-top:4px}
+
+/* ---------- notes ---------- */
+.notes{background:rgba(255,122,122,.05);border:1px solid rgba(255,122,122,.22);border-radius:var(--r);padding:24px 26px}
+.notes h2{font-family:var(--serif);font-size:22px;margin:0 0 14px;color:#ffd9d9}
+.notes ol{margin:0;padding-left:20px;color:var(--tx2);font-size:14.3px}
+.notes li{margin-bottom:11px}
+.notes li::marker{color:var(--rd)}
+.notes strong{color:#ffe6e6}
+
+/* ---------- platform chips ---------- */
+.plats{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:12px}
+.plat{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:16px 17px}
+.plat .pn{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;color:var(--pk);text-transform:uppercase;margin-bottom:8px}
+.plat p{margin:0;font-size:13.6px;color:var(--tx2)}
+
+/* ---------- footer ---------- */
+footer{margin-top:60px;padding-top:26px;border-top:1px solid var(--line2);display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center}
+footer p{margin:0;font-size:12.6px;color:var(--tx3);font-family:var(--mono)}
+.badge{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11.5px;color:var(--am);border:1px solid rgba(255,202,107,.35);background:rgba(255,202,107,.07);border-radius:999px;padding:6px 14px}
+
+@media(max-width:900px){
+  .grid{grid-template-columns:1fr;gap:24px}
+  nav.toc{position:static;display:none}
+  .wrap{padding:0 18px 60px}
+  .mast{padding:40px 0 24px}
+  article{padding:20px 18px}
+  table{font-size:12.6px}
+  th,td{padding:8px 8px}
+}
+@media print{
+  body{background:#fff;color:#111}
+  body::before{display:none}
+  h1{color:#111;-webkit-text-fill-color:#111}
+  article,.stat,.ovc,.notes{break-inside:avoid;border-color:#ccc;background:#fff;box-shadow:none}
+  .lede,.body,td{color:#222}
+  nav.toc{display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="mast">
+  <div class="kicker">Global AI Intelligence Daily · 第 039 期</div>
+  <h1>AI 早报<br>2026-12-03</h1>
+  <p class="sub">多源发现 → 线索筛选 → 原始资料核实 → 连续事件关联 → 重要性排序 → 分类报道。本期覆盖全球人工智能生态在主窗口（12-02 07:00 – 12-03 07:00，Asia/Shanghai）内首次公开的事件。</p>
+  <div class="meta">
+    <span class="chip live">检索执行窗口 <b>2026-12-02 07:00 – 2026-12-03 07:03 CST</b></span>
+    <span class="chip">主窗口 <b>2026-12-02 07:00 → 2026-12-03 07:03</b></span>
+    <span class="chip">读者 <b>开发者 / AI 工具用户 / 独立开发者</b></span>
+  </div>
+</header>
+
+<div class="stats">
+  <div class="stat c1"><div class="n">29</div><div class="l">本期条目 / TOTAL ITEMS</div></div>
+  <div class="stat c2"><div class="n">10</div><div class="l">新闻栏目 / SECTIONS</div></div>
+  <div class="stat c3"><div class="n">38</div><div class="l">可追溯来源 / SOURCES</div></div>
+  <div class="stat c4"><div class="n">21</div><div class="l">官方已确认 / CONFIRMED</div></div>
+</div>
+
+<div class="grid">
+
+<nav class="toc">
+  <div class="lbl">目录 / Contents</div>
+  <a href="#ov"><span>00</span>今日概览</a>
+  <a href="#s1"><span>01</span>要闻</a><a href="#s2"><span>02</span>开发生态</a><a href="#s3"><span>03</span>模型发布</a><a href="#s4"><span>04</span>产品应用</a><a href="#s5"><span>05</span>技术与洞察</a><a href="#s6"><span>06</span>行业动态</a><a href="#s7"><span>07</span>安全事件</a><a href="#s8"><span>08</span>前瞻与传闻</a><a href="#s9"><span>09</span>后续追踪</a><a href="#s10"><span>10</span>编辑备注</a>
+</nav>
+
+<main>
+
+<section id="ov">
+  <div class="sec-h"><span class="no">00</span><h2>今日概览</h2><span class="cnt">31 条 · 按重要性与栏目排列</span></div>
+  <div class="ov">
+    <a class="ovc" href="#ov"><div class="top"><span class="num">1</span><span class="cat">要闻</span></div><h4>AWS 与 Anthropic 首次支持 Claude 本地部署：AI Factories 与 Bedrock 双通道上线，Claude Managed Agents for Amazon Bedrock 同步发布，Nitro v7 硬件隔离使供应商无法接触企业数据</h4></a><a class="ovc" href="#ov"><div class="top"><span class="num">2</span><span class="cat">要闻</span></div><h4>Google 发布 Gemini 4 Live 与 Gemini 4 Live Translate：官方称响应速度为上一代三倍，新��「proactive video」可分析实时摄像头画面并主动告警</h4></a><a class="ovc" href="#ov"><div class="top"><span class="num">3</span><span class="cat">要闻</span></div><h4>OpenAI 将 Dots agent 开放至 ChatGPT Plus 全球用户：官方称 Plus、Pro、Business Standard、Business Premium 全部可用，EEA／英国／瑞士同步开放；据 The Verge，Dots 每月价格下降 80 美元</h4></a><a class="ovc" href="#ov"><div class="top"><span class="num">4</span><span class="cat">要闻</span></div><h4>Bernie Sanders 在参议院宣布 AI 为「国家紧急状态」，要求国会采取行动；同期黄仁勋已连续作证近 12 小时</h4></a><a class="ovc" href="#ov"><div class="top"><span class="num">5</span><span class="cat">开发生态</span></div><h4>GitHub 自 12 月 2 日起默认拦截 pull_request_target 工作流：受影响公共仓库若无显式事件策略许可即被阻断，私有与内部仓库不受影响</h4></a><a class="ovc" href="#ov"><div class="top"><span class="num">6</span><span class="cat">开发生态</span></div><h4>GitHub AI 用量 REST API 新增按模型 token 明细：企业、组织与用户三个端点各返回六项原始 token 计数</h4></a><a class="ovc" href="#ov"><div class="top"><span class="num">7</span><span class="cat">开发生态</span></div><h4>GitHub 用量报告新增 user_id 列：适用于详细用量、AI 用量与 premium request 用量报告，username 之后的列位置整体右移一位</h4></a><a class="ovc" href="#ov"><div class="top"><span class="num">8</span><span class="cat">开发生态</span></div><h4>GitHub 计费用量报告 API 自 2027 年 1 月 1 日起只返回过去 24 个月数据</h4></a><a class="ovc" href="#ov"><div class="top"><span class="num">9</span><span class="cat">开发生态</span></div><h4>GitHub 2027 年 1 月 5 日起实施平台限额：组织与企业的用户数、团队数与组织数均设软上限与硬上限</h4></a><a class="ovc" href="#ov"><div class="top"><span class="num">10</span><span class="cat">开发生态</span></div><h4>GitHub 将于 2027 年 2 月 1 日起拒绝含 URL fragment 的 OAuth 与 GitHub App 回调地址，理由为不符合 RFC 6749 且存在令牌劫持风险</h4></a><a class="ovc" href="#ov"><div class="top"><span class="num">11</span><span class="cat">开发生态</span></div><h4>Vercel MCP 新增四个工具，可直接在 agent 内调用 AI Gateway 的文本、图像、决策与抽取模型</h4></a><a class="ovc" href="#ov"><div class="top"><span class="num">12</span><span class="cat">模型发布</span></div><h4>Ai2 发布 MolmoWeb 2 视觉网页 agent：开放 4B 至 27B 三档模型权重与训练数据，以强化学习与安全训练提升长程浏览能力</h4></a><a class="ovc" href="#ov"><div class="top"><span class="num">13</span><span class="cat">模型发布</span></div><h4>SubQ Savant 1.4 上线 Vercel AI Gateway：官方称 400 万 token 上下文为平台上线时最长，约为次长模型的两倍</h4></a><a class="ovc" href="#ov"><div class="top"><span class="num">14</span><span class="cat">模型发布</span></div><h4>Google DeepMind 开放 CellGemma 基础模型：可预测细胞对候选疗法的响应，实验室验证其能识别使耐药肿瘤对 CAR-T 敏感的候选药物</h4></a><a class="ovc" href="#ov"><div class="top"><span class="num">15</span><span class="cat">产品应用</span></div><h4>Instagram 打击未披露的写实 AI 生成内容：未加 AI 标注的内容将不再进入新受众推荐，反复未披露的账号整体失去推荐资格</h4></a><a class="ovc" href="#ov"><div class="top"><span class="num">16</span><span class="cat">产品应用</span></div><h4>Waymo 将 13 至 17 岁青少年的 robotaxi 服务扩展到六座美国城市：达拉斯、休斯敦、迈阿密、奥兰多、圣安东尼奥与坦帕</h4></a><a class="ovc" href="#ov"><div class="top"><span class="num">17</span><span class="cat">产品应用</span></div><h4>OpenAI 与 Salesforce 扩大合作：Salesforce 插件进入 beta，接入 Marketing Cloud 与 Revenue Cloud 工作流，Salesforce 侧向全部开发者与知识工作者开放 ChatGPT Enterprise 与 Codex</h4></a><a class="ovc" href="#ov"><div class="top"><span class="num">18</span><span class="cat">产品应用</span></div><h4>Cloudflare 收购 Varlock：开源的环境变量与密钥管理工具链加入 Cloudflare，官方称将继续保持 MIT 协议与厂商中立</h4></a><a class="ovc" href="#ov"><div class="top"><span class="num">19</span><span class="cat">产品应用</span></div><h4>Google 将 Search 的 Preferred Sources 与 Discover 的 Follows 合并为统一的 Favorites 功能</h4></a><a class="ovc" href="#ov"><div class="top"><span class="num">20</span><span class="cat">技术与洞察</span></div><h4>OpenAI 经济研究报告：商业用户对大型推理模型的请求量比七个月前增长三倍，官方称技术岗位与部门的模型使用更为密集</h4></a><a class="ovc" href="#ov"><div class="top"><span class="num">21</span><span class="cat">技术与洞察</span></div><h4>EVA-Bench 推出多语扩展 EVA-Multilingual：覆盖 9 种语言的 213 个企业场景，评估六套语音 agent 系统</h4></a><a class="ovc" href="#ov"><div class="top"><span class="num">22</span><span class="cat">技术与洞察</span></div><h4>Voice Code Bench 进入 Hugging Face Open ASR Leaderboard：官方称两个词错误率相近的模型，关键实体匹配率相差 8.5 个百分点</h4></a><a class="ovc" href="#ov"><div class="top"><span class="num">23</span><span class="cat">技术与洞察</span></div><h4>NVIDIA 与美国能源部回顾 Genesis Mission 一年：官方称已从 5,000 余份提案中启动数百个项目</h4></a><a class="ovc" href="#ov"><div class="top"><span class="num">24</span><span class="cat">行业动态</span></div><h4>Jeff Dean 的新公司 Discovery Loop 获 12 亿美元种子轮：由 Radical Ventures 与 Khosla Ventures 领投，Alphabet 等参投</h4></a><a class="ovc" href="#ov"><div class="top"><span class="num">25</span><span class="cat">行业动态</span></div><h4>Google 宣布在佐治亚州 Columbia County 投资 170 亿美元建设数据中心园区，并配套能源与学徒培训计划</h4></a><a class="ovc" href="#ov"><div class="top"><span class="num">26</span><span class="cat">行业动态</span></div><h4>NVIDIA 官方博客记录 Genesis Mission 与 GTC 华盛顿现场披露的 agent 安全与算力议题</h4></a><a class="ovc" href="#ov"><div class="top"><span class="num">27</span><span class="cat">安全事件</span></div><h4>Perplexity 披露遭自主 AI 黑客攻击：攻击者使用开源框架 Cairn 批量尝试提权以劫持其 Amazon Bedrock 账户</h4></a><a class="ovc" href="#ov"><div class="top"><span class="num">28</span><span class="cat">安全事件</span></div><h4>黑客组织 Redwave 声称窃取 LifeStance Health 平台 210 万条用户数据；LifeStance 确认系第三方营销供应商被入侵，暂无迹象显示病历被访问</h4></a><a class="ovc" href="#ov"><div class="top"><span class="num">29</span><span class="cat">安全事件</span></div><h4>CISA 发布国防关键基础设施社区协调指南：由美国陆军、CISA 与联邦伙伴共同制定</h4></a><a class="ovc" href="#ov"><div class="top"><span class="num">r1</span><span class="cat">前瞻与传闻</span></div><h4>传闻称 Claude 已可通过 Apple Watch 语音调用 —— 单一来源 · 未核实，仅见 TechCrunch 标题，未取到正文</h4></a><a class="ovc" href="#ov"><div class="top"><span class="num">r2</span><span class="cat">前瞻与传闻</span></div><h4>传闻称 Fish Audio S3 Pro 与 Transcribe 2 Pro 在 Vercel AI Gateway 上限时免费 —— 单一来源 · 未核实，正文抓取两次超时</h4></a>
+  </div>
+</section>
+
+<section id="s1">
+<div class="sec-h"><span class="no">01</span><h2>要闻</h2><span class="cnt">4 条 · 按重要性排列</span></div>
+<article id="s1-1">
+<div class="a-h"><div class="a-n">1</div><h3>AWS 与 Anthropic 首次支持 Claude 本地部署：AI Factories 与 Bedrock 双通道上线，Nitro v7 提供硬件级隔离</h3></div>
+<div class="tags"><span class="tag warn">媒体 · TechCrunch 口径，AWS／Anthropic 官方公告原文未取到</span><span class="tag">2026-12-02 / 12-03 首次公开</span></div>
+<p class="lede">AWS 与 Anthropic 于 12 月 2 日在 AWS re:Invent 大会宣布，企业客户首次可在自有数据中心内运行 Claude。据 TechCrunch 报道，新通道通过 AWS 的 AI Factories 服务（原私有云）与 AI 管理服务 Bedrock 提供，并同步发布面向 Amazon Bedrock 的 Claude Managed Agents。</p>
+<div class="body">
+<p>AI Factories 是一套完全托管的 AWS AI 系统，可在客户自有数据中心内运行，包含 AWS 自研 Trainium 芯片和／或 Nvidia GPU，以及客户原本上云会用的网络、存储与数据库等 AWS 服务；客户提供电力与机房空间，其余由 Amazon 管理。</p>
+<p>据 TechCrunch 报道，该方案依赖新版 Nitro v7 硬件隔离，使提示词、输出与文件上传等内容不被模型提供方或 AWS 访问，Amazon 称这也是 Anthropic 首次同意 Claude 本地部署的原因之一。报道同时称，企业正更多采用开源权重模型自行部署，Anthropic 借此把模型送入此前无法触及的场景。</p>
+</div>
+<div class="links">
+<div class="lk"><span class="lt">TechCrunch</span><a href="https://techcrunch.com/2026/12/02/aws-is-making-anthropic-claude-available-on-premises-for-the-first-time/" target="_blank" rel="noopener">https://techcrunch.com/2026/12/02/aws-is-making-anthropic-claude-available-on-premises-for-the-first-time/</a></div>
+</div>
+</article>
+<article id="s1-2">
+<div class="a-h"><div class="a-n">2</div><h3>Google 发布 Gemini 4 Live 与 Gemini 4 Live Translate：官方称响应速度为上一代三倍</h3></div>
+<div class="tags"><span class="tag cross">官方已确认 · Google 官方博客与 The Verge 双源</span><span class="tag">2026-12-02 / 12-03 首次公开</span></div>
+<p class="lede">Google 于 12 月 2 日上线语音模型 Gemini 4 Live 及对应的 Gemini 4 Live Translate。据 The Verge 报道，Google 称新模型响应速度为上一代的三倍，并向开发者推出「proactive video」选项，可分析实时摄像头或屏幕画面并在发生变化时主动提醒用户。</p>
+<div class="body">
+<p>该功能目前可在 Google 的 AI Studio 与 Gemini Live API 中使用，Google 称其目标是帮助开发者构建「无需等待提问即可在恰当时机介入」的实时助手。Google 称无障碍服务 Aira 已在测试该功能，用于描述用户周围环境并识别进入画面的物体。</p>
+<p>需要留意口径边界：速度提升为发布方口径，未见第三方复现数据；官方公告与媒体报道均未给出具体延迟数值与各语言版本的对比结果。</p>
+</div>
+<div class="links">
+<div class="lk"><span class="lt">Google 官方博客</span><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/" target="_blank" rel="noopener">https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/</a></div>
+<div class="lk"><span class="lt">The Verge</span><a href="https://www.theverge.com/tech/1048977/google-gemini-4-live-launch" target="_blank" rel="noopener">https://www.theverge.com/tech/1048977/google-gemini-4-live-launch</a></div>
+</div>
+</article>
+<article id="s1-3">
+<div class="a-h"><div class="a-n">3</div><h3>OpenAI 将 Dots agent 开放至 ChatGPT Plus 全球用户：据 The Verge，Dots 每月价格下降 80 美元</h3></div>
+<div class="tags"><span class="tag cross">官方已确认 · OpenAI 官方与 The Verge／TechCrunch 三源</span><span class="tag">2026-12-02 / 12-03 首次公开</span></div>
+<p class="lede">OpenAI 于 12 月 2 日宣布将 Dots 开放给 ChatGPT Plus 订阅者，并扩展至欧洲经济区、英国与瑞士。官方称 Dots 现已在 Plus、Pro、Business Standard 与 Business Premium 全部套餐全球可用，并在 ChatGPT Enterprise 默认启用。</p>
+<div class="body">
+<p>据 The Verge 报道，Dots 于 9 月首发时仅面向 Pro 层与 Business Premium、Enterprise 用户，Pro 层起价每月 100 美元，Plus 层为每月 20 美元；报道标题称此次调整使 Dots 每月价格下降 80 美元，ChatGPT 移动应用同步改版以便访问 Dots。</p>
+<p>OpenAI 官方列举的 dot 能力包括：察觉账单异常上涨并寻找更划算方案、发现商品降价后核对价格保护政策并在用户批准后退款、跨站筛选符合预算与偏好的房源、发现志愿者活动的排期冲突并协助换班，以及在工作中寻找潜客、标记可能影响上线的缺陷并跟进销售承诺。</p>
+</div>
+<div class="links">
+<div class="lk"><span class="lt">OpenAI 官方</span><a href="https://openai.com/index/bringing-dots-to-more-people-in-chatgpt" target="_blank" rel="noopener">https://openai.com/index/bringing-dots-to-more-people-in-chatgpt</a></div>
+<div class="lk"><span class="lt">The Verge</span><a href="https://www.theverge.com/ai-artificial-intelligence/1048500/openai-chatgpt-dots-plus-mobile-redesign" target="_blank" rel="noopener">https://www.theverge.com/ai-artificial-intelligence/1048500/openai-chatgpt-dots-plus-mobile-redesign</a></div>
+<div class="lk"><span class="lt">TechCrunch</span><a href="https://techcrunch.com/2026/12/02/openai-rolls-out-dots-agent-to-chatgpt-plus/" target="_blank" rel="noopener">https://techcrunch.com/2026/12/02/openai-rolls-out-dots-agent-to-chatgpt-plus/</a></div>
+</div>
+</article>
+<article id="s1-4">
+<div class="a-h"><div class="a-n">4</div><h3>Bernie Sanders 在参议院宣布 AI 为「国家紧急状态」，同期黄仁勋已作证近 12 小时</h3></div>
+<div class="tags"><span class="tag warn">媒体 · TechCrunch 直述参议员发言原话</span><span class="tag">2026-12-02 / 12-03 首次公开</span></div>
+<p class="lede">美国参议员 Bernie Sanders 于 12 月 2 日在参议院全院发言，宣布 AI 为「国家紧急状态」，称国会在缺乏最基本防护的情况下允许该产品开发与部署，并呼吁国会采取行动以「避免人类层面的灾难」。</p>
+<div class="body">
+<p>据 TechCrunch 报道，Sanders 在发言中大量引用 Yoshua Bengio 与 Geoffrey Hinton 等 AI 先驱的观点，并称「我可能被视为激进派，但我认为人类必须保留对这个星球的控制权」。报道还提到，他指出今年美国各地地方选票中共有 47 项与 AI 数据中心相关的提案，其中仅一项支持数据中心建设的提案获得通过。</p>
+<p>报道同时称，Nvidia 首席执行官黄仁勋于 12 月 1 日在众议院委员会领衔人面前作证近 12 小时，议题包括其与被指认为中国间谍的 Alice Huang 的关系以及 AI 芯片对华转运；黄仁勋将于 12 月 3 日出席参议院银行委员会公开听证。Sanders 发言本身属个人立场主张，不构成已生效的政策动作。</p>
+</div>
+<div class="links">
+<div class="lk"><span class="lt">TechCrunch</span><a href="https://techcrunch.com/2026/12/02/bernie-sanders-declares-ai-a-national-emergency-and-calls-upon-congress-to-prevent-a-catastrophe-for-humanity/" target="_blank" rel="noopener">https://techcrunch.com/2026/12/02/bernie-sanders-declares-ai-a-national-emergency-and-calls-upon-congress-to-prevent-a-catastrophe-for-humanity/</a></div>
+</div>
+</article>
+</section>
+<section id="s2">
+<div class="sec-h"><span class="no">02</span><h2>开发生态</h2><span class="cnt">7 条 · 按重要性排列</span></div>
+<article id="s2-1">
+<div class="a-h"><div class="a-n">5</div><h3>GitHub 自 12 月 2 日起默认拦截 pull_request_target 工作流</h3></div>
+<div class="tags"><span class="tag cross">官方已确认 · GitHub changelog 正文已取</span><span class="tag">2026-12-02 / 12-03 首次公开</span></div>
+<p class="lede">自 2026 年 12 月 2 日起，GitHub Actions 将在受影响的公共仓库中默认阻断 pull_request_target 工作流，除非存在明确允许该事件的 GitHub Actions 事件策略。官方称私有与内部仓库不受影响，已配置的事件策略继续生效。</p>
+<div class="body">
+<p>pull_request_target 触发的工作流在基础仓库上下文中运行，可访问仓库密钥；在该上下文中执行来自 fork 的不可信代码，可能导致密钥泄露或构建流水线被攻陷。官方建议维护者通过 Policy insights 查看被阻断的工作流运行情况，并将受影响工作流改用更安全的事件；确有需要时应创建或更新适用的事件策略显式放行，并可限定到特定工作流文件。</p>
+<p>该变更适用于 GitHub Free、GitHub Team 与 GitHub Enterprise Cloud 上受影响的公共仓库。</p>
+</div>
+<div class="links">
+<div class="lk"><span class="lt">GitHub Changelog 官方</span><a href="https://blog.github.com/changelog/2026-12-02-github-actions-will-block-pull-request-target-by-default-in-affected-public-repo/" target="_blank" rel="noopener">https://blog.github.com/changelog/2026-12-02-github-actions-will-block-pull-request-target-by-default-in-affected-public-repo/</a></div>
+</div>
+</article>
+<article id="s2-2">
+<div class="a-h"><div class="a-n">6</div><h3>GitHub AI 用量 REST API 新增按模型 token 明细</h3></div>
+<div class="tags"><span class="tag cross">官方已确认 · GitHub changelog 正文已取（6 项 token 计数）</span><span class="tag">2026-12-02 / 12-03 首次公开</span><span class="tag">官方口径 · 未独立验证</span></div>
+<p class="lede">GitHub 于 12 月 2 日在 REST API 的 AI credit 用量端点中加入按模型拆分的 token 计数。官方称每个用量条目包含六项原始 token 计数，不含定价与折扣调整，且权限范围不变。</p>
+<div class="body">
+<p>新增返回计数的端点为：企业级 GET /enterprises/{enterprise}/settings/billing/ai_credit/usage、组织级 GET /organizations/{org}/settings/billing/ai_credit/usage、用户级 GET /users/{username}/settings/billing/ai_credit/usage。六项计数分别为：发送给模型的输入 token、模型生成的输出 token、发送给模型的图像输入 token、模型生成的图像输出 token、模型读取的缓存 token，以及写入缓存的 token（不含扩展缓存创建）。</p>
+<p>官方称这些计数沿用 AI 用量报告的同一套定义，可直接拉入自有看板与工具，并继承端点已有的时间范围、用户与模型等过滤条件；token 计数通常从 2026 年 12 月 1 日起的用量开始统计，早期接入客户可能含该日期之前的部分数据。计数对 Copilot Business 与 Copilot Enterprise 的管理员开放，Copilot 个人版对所有人开放。</p>
+</div>
+<div class="links">
+<div class="lk"><span class="lt">GitHub Changelog 官方</span><a href="https://blog.github.com/changelog/2026-12-02-per-model-token-breakdown-in-the-ai-usage-rest-api/" target="_blank" rel="noopener">https://blog.github.com/changelog/2026-12-02-per-model-token-breakdown-in-the-ai-usage-rest-api/</a></div>
+</div>
+</article>
+<article id="s2-3">
+<div class="a-h"><div class="a-n">7</div><h3>GitHub 用量报告新增 user_id 列，username 之后的列位置整体右移</h3></div>
+<div class="tags"><span class="tag cross">官方已确认 · GitHub changelog 正文已取</span><span class="tag">2026-12-02 / 12-03 首次公开</span></div>
+<p class="lede">GitHub 于 12 月 2 日发布公告，用量报告的 username 列旁新增 user_id 列。官方称该列记录产生用量的账户 ID（含机器人账户），无法归属到账户的用量则为空。</p>
+<div class="body">
+<p>官方给出的两个用途是：在用户修改用户名后继续跟踪其用量，以及把报告行与审计日志中的事件对应起来。该变更适用于详细用量报告、AI 用量报告与 premium request 用量报告，包括通过 REST API 导出的版本；汇总用量报告不变。</p>
+<p>影响范围为 GitHub Enterprise Cloud 的全部账户类型与 GitHub Team 上的独立组织。官方明确提示：username 之后的每一列都右移一位，按列位置读取报告的脚本需要改为按表头名读取。此外，来自不同已删除账户的用量现在分行显示而非合并为 username 为空的一行，因逐行取整方式变化，自行汇总的合计值在末位小数上可能存在细微差异。</p>
+</div>
+<div class="links">
+<div class="lk"><span class="lt">GitHub Changelog 官方</span><a href="https://blog.github.com/changelog/2026-12-02-usage-reports-now-include-a-user-id-column/" target="_blank" rel="noopener">https://blog.github.com/changelog/2026-12-02-usage-reports-now-include-a-user-id-column/</a></div>
+</div>
+</article>
+<article id="s2-4">
+<div class="a-h"><div class="a-n">8</div><h3>GitHub 计费用量报告 API 自 2027 年 1 月 1 日起只返回过去 24 个月数据</h3></div>
+<div class="tags"><span class="tag cross">官方已确认 · GitHub changelog 正文已取</span><span class="tag">2026-12-02 / 12-03 首次公开</span><span class="tag">官方口径 · 未独立验证</span></div>
+<p class="lede">GitHub 公告称，自 2027 年 1 月 1 日起，Get billing usage report 相关 REST API 端点只返回过去 24 个月的数据，与 AI credit 与 premium request 用量报告端点的保留期限保持一致。</p>
+<div class="body">
+<p>官方称该变更影响所有套餐下的用户与组织，以及 GitHub Enterprise Cloud 上的企业（含使用数据驻留的企业）。需要超过 24 个月历史的用量数据，应在 2027 年 1 月 1 日之前从这些端点导出。</p>
+<p>该公告属提前预告性质，本期不构成对现有调用方的即时中断。</p>
+</div>
+<div class="links">
+<div class="lk"><span class="lt">GitHub Changelog 官方</span><a href="https://blog.github.com/changelog/2026-12-02-billing-usage-report-api-limited-to-the-past-24-months/" target="_blank" rel="noopener">https://blog.github.com/changelog/2026-12-02-billing-usage-report-api-limited-to-the-past-24-months/</a></div>
+</div>
+</article>
+<article id="s2-5">
+<div class="a-h"><div class="a-n">9</div><h3>GitHub 2027 年 1 月 5 日起实施平台限额：组织、企业用户数与团队数均设软硬上限</h3></div>
+<div class="tags"><span class="tag cross">官方已确认 · GitHub changelog 正文已取（软／硬限额表）</span><span class="tag">2026-12-02 / 12-03 首次公开</span><span class="tag">官方口径 · 未独立验证</span></div>
+<p class="lede">GitHub 公告称自 2027 年 1 月 5 日起，将对关键企业与组织能力引入平台限额，以维持平台稳定性、可用性与性能。官方给出的限额表对组织用户数、组织团队数、企业组织数与企业用户数分别设定软上限与硬上限。</p>
+<div class="body">
+<p>官方公布的限额为：每个组织的用户数软上限 25,000、硬上限 50,000；每个组织的团队数软上限 25,000、硬上限 50,000；每家企业（GitHub Enterprise Cloud）的组织数软上限 500、硬上限 1,000；每家企业（GitHub Enterprise Cloud）的用户数软上限 50,000、硬上限 100,000。</p>
+<p>接近软上限时，管理员会看到站内横幅并收到邮件通知；达到硬上限时不会删除既有组织、用户、团队与资源，但增加成员、创建组织等会推高用量的操作会被阻断，直至用量回落到限额以下。官方称审计日志会记录达到软硬上限的条目；对生效时已超过标准限额的组织与企业，GitHub 可能按现有用量分配定制限额。</p>
+</div>
+<div class="links">
+<div class="lk"><span class="lt">GitHub Changelog 官方</span><a href="https://blog.github.com/changelog/2026-12-01-upcoming-github-platform-updates-to-protect-the-customer-experience/" target="_blank" rel="noopener">https://blog.github.com/changelog/2026-12-01-upcoming-github-platform-updates-to-protect-the-customer-experience/</a></div>
+</div>
+</article>
+<article id="s2-6">
+<div class="a-h"><div class="a-n">10</div><h3>GitHub 将于 2027 年 2 月 1 日起拒绝含 URL fragment 的 OAuth 与 GitHub App 回调地址</h3></div>
+<div class="tags"><span class="tag cross">官方已确认 · GitHub changelog 正文已取（重试后取得）</span><span class="tag">2026-12-02 / 12-03 首次公开</span><span class="tag">官方口径 · 未独立验证</span></div>
+<p class="lede">GitHub 公告称，自 2027 年 2 月 1 日起，GitHub 将拒绝使用含 URL fragment 的重定向 URI 的 OAuth 授权请求，并停止允许注册与使用此类回调地址。官方给出的理由是这不符合 OAuth 2.0 规范（RFC 6749 第 3.1.2.3 节），且 fragment 可被用于在重定向过程中截获授权码或令牌。</p>
+<div class="body">
+<p>过渡期内，官方称开发者会在应用设置中看到警告，通过该应用登录的用户也会看到提示信息。该变更适用于 github.com 上的 Free、Team 与 Enterprise Cloud 套餐，不适用于 GitHub Enterprise Server。</p>
+</div>
+<div class="links">
+<div class="lk"><span class="lt">GitHub Changelog 官方</span><a href="https://blog.github.com/changelog/2026-12-02-deprecating-redirect-uri-fragments-for-oauth-and-github-apps/" target="_blank" rel="noopener">https://blog.github.com/changelog/2026-12-02-deprecating-redirect-uri-fragments-for-oauth-and-github-apps/</a></div>
+</div>
+</article>
+<article id="s2-7">
+<div class="a-h"><div class="a-n">11</div><h3>Vercel MCP 新增四个工具，可直接在 agent 内调用 AI Gateway 模型</h3></div>
+<div class="tags"><span class="tag cross">官方已确认 · Vercel changelog 正文已取（4 个工具）</span><span class="tag">2026-12-02 / 12-03 首次公开</span></div>
+<p class="lede">Vercel 于 12 月 2 日在 changelog 中宣布，Vercel MCP 现可直接运行 AI Gateway 模型。官方称新增四个工具，覆盖文本生成、图像生成、决策型提问与抽取四类任务。</p>
+<div class="body">
+<p>四个工具分别为：generate_ai_gateway_text，把一段对话发送到任意 AI Gateway 文本模型并返回回复；generate_ai_gateway_image，从文本提示生成最多 4 张图像，可指定尺寸、质量与输出格式；generate_ai_gateway_decision，向决策模型就单一输入提出类型化问题，返回选项、分数与布尔概率，用于分类、路由、校验与打分；以及面向抽取任务的 generate_ai_gateway_extraction。</p>
+<p>对开发者的意义在于：agent 可在不切换到外部 HTTP 调用的前提下直接复用 AI Gateway 上托管的多家模型。</p>
+</div>
+<div class="links">
+<div class="lk"><span class="lt">Vercel changelog 官方</span><a href="https://vercel.com/changelog/vercel-mcp-can-now-run-ai-gateway-models" target="_blank" rel="noopener">https://vercel.com/changelog/vercel-mcp-can-now-run-ai-gateway-models</a></div>
+</div>
+</article>
+</section>
+<section id="s3">
+<div class="sec-h"><span class="no">03</span><h2>模型发布</h2><span class="cnt">3 条 · 按重要性排列</span></div>
+<article id="s3-1">
+<div class="a-h"><div class="a-n">12</div><h3>Ai2 发布 MolmoWeb 2 视觉网页 agent：开放 4B 至 27B 三档权重与训练数据</h3></div>
+<div class="tags"><span class="tag cross">官方已确认 · Hugging Face 官方博客正文已取（4B–27B）</span><span class="tag">2026-12-02 / 12-03 首次公开</span><span class="tag">官方口径 · 未独立验证</span></div>
+<p class="lede">Ai2 于 12 月 2 日发布 MolmoWeb 2，一组可直接处理长程浏览任务的视觉网页 agent。官方称本次同时释出三个尺寸的模型权重与训练数据，从紧凑的 4B 到能力最强的 27B。</p>
+<div class="body">
+<p>官方给出的示例任务包括：在 Resy 上找出西雅图国会山附近两家可周六晚七点容纳四人用餐的餐厅并比较菜系、价格区间与评分；或定位某个开源 LLM 的能力说明、找到其代码库并判断其在 GitHub 上的热度。</p>
+<p>官方称仅会点击、输入与滚动并不足够，agent 需要学习何时应用这些技能、在陌生网站上导航，并识别何时不应动作；MolmoWeb 2 通过强化学习、更具挑战性的训练样本与安全训练来提升表现。官方称在评测中 27B 版本优于此前具备开放训练配方的主流网页 agent，但未在本期取到具体基准表与对照设置。</p>
+</div>
+<div class="links">
+<div class="lk"><span class="lt">Hugging Face 官方博客</span><a href="https://huggingface.co/blog/allenai/molmoweb2" target="_blank" rel="noopener">https://huggingface.co/blog/allenai/molmoweb2</a></div>
+</div>
+</article>
+<article id="s3-2">
+<div class="a-h"><div class="a-n">13</div><h3>SubQ Savant 1.4 上线 Vercel AI Gateway：官方称 400 万 token 上下文为上线时最长</h3></div>
+<div class="tags"><span class="tag cross">官方已确认 · Vercel changelog 正文已取（400 万 token 上下文）</span><span class="tag">2026-12-02 / 12-03 首次公开</span><span class="tag">官方口径 · 未独立验证</span></div>
+<p class="lede">Subquadratic 的长上下文推理模型 SubQ Savant 1.4 于 12 月 2 日上线 Vercel AI Gateway。官方称其 400 万 token 上下文窗口为 AI Gateway 上线时最长，约为次长模型的两倍。</p>
+<div class="body">
+<p>官方称该窗口长度足以把整个代码库、一批大型合同或长篇研究档案放进一次请求，而无需切分或自建检索流水线；模型同时接受文本、图像与 PDF，文档可直接以文件形式提交。官方还称提示缓存为隐式启用，因此重复请求无需显式管理缓存。</p>
+<p>具体推理框架支持、单价与区域可用性本期未取到官方定价页原文。</p>
+</div>
+<div class="links">
+<div class="lk"><span class="lt">Vercel changelog 官方</span><a href="https://vercel.com/changelog/subq-savant-1-4-now-available-on-ai-gateway" target="_blank" rel="noopener">https://vercel.com/changelog/subq-savant-1-4-now-available-on-ai-gateway</a></div>
+</div>
+</article>
+<article id="s3-3">
+<div class="a-h"><div class="a-n">14</div><h3>Google DeepMind 开放 CellGemma 基础模型：预测细胞对候选疗法的响应</h3></div>
+<div class="tags"><span class="tag cross">官方已确认 · Google DeepMind 官方博客正文已取（补录）</span><span class="tag">2026-12-02 / 12-03 首次公开</span><span class="tag">官方口径 · 未独立验证</span></div>
+<p class="lede">Google DeepMind 于 12 月 1 日发布开放模型 CellGemma，用于预测人体细胞对候选疗法的响应。官方称该模型可让研究者以虚拟方式批量筛查数千种药物与基因靶点，并优先排序最有希望的治疗策略。</p>
+<div class="body">
+<p>官方称该模型已在与学术伙伴的合作中接受实验室检验：相关工作识别出使此前耐药的肿瘤细胞对 CAR-T 免疫治疗敏感的候选药物，该发现已在实验室得到验证。</p>
+<p>本期补录说明：EP038 的待确认项已列出「DeepMind CellGemma」并注明已取到原文但受时间预算限制未收录，本期按承诺补入，位于 72 小时补扫窗。</p>
+</div>
+<div class="links">
+<div class="lk"><span class="lt">Google 官方博客</span><a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/" target="_blank" rel="noopener">https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/</a></div>
+</div>
+</article>
+</section>
+<section id="s4">
+<div class="sec-h"><span class="no">04</span><h2>产品应用</h2><span class="cnt">5 条 · 按重要性排列</span></div>
+<article id="s4-1">
+<div class="a-h"><div class="a-n">15</div><h3>Instagram 打击未披露的写实 AI 生成内容：未标注内容不再进入新受众推荐</h3></div>
+<div class="tags"><span class="tag cross">官方已确认 · TechCrunch 与 The Verge 双源</span><span class="tag">2026-12-02 / 12-03 首次公开</span></div>
+<p class="lede">Instagram 于 12 月 2 日宣布更新规则，帮助标识「看起来真实但由 AI 生成」的内容。官方称可能被误认为真实照片的 AI 生成内容必须带 AI 披露声明，且未正确披露的写实 AI 内容将被限制触达。</p>
+<div class="body">
+<p>官方明确豁免明显风格化的内容，例如卡通与数字艺术，或仅经过轻微 AI 修改的内容。未加披露的写实 AI 内容将不再具备进入新受众推荐的资格；反复发布未披露 AI 内容的账号，其整体也将不再具备推荐资格。创作者在帖子可能被排除出推荐时会收到通知，补充披露或申请复核即可恢复资格。</p>
+<p>在发布前，Instagram 会检查文件是否包含行业标准的 AI 信号并先行告知创作者。官方还称近期引入「Captured with a camera」标签，用于标记经确认由相机拍摄、仅做裁剪、剪辑或亮度调整等轻微编辑的照片与视频；Facebook 侧则将「AI creator」标签替换为面向含 AI 生成人物的页面的「AI-generated Page」。</p>
+</div>
+<div class="links">
+<div class="lk"><span class="lt">TechCrunch</span><a href="https://techcrunch.com/2026/12/02/instagram-cracks-down-on-undisclosed-realistic-ai-generated-content/" target="_blank" rel="noopener">https://techcrunch.com/2026/12/02/instagram-cracks-down-on-undisclosed-realistic-ai-generated-content/</a></div>
+<div class="lk"><span class="lt">The Verge</span><a href="https://www.theverge.com/tech/1048699/instagram-unlabeled-ai-content-recommendations-blocked" target="_blank" rel="noopener">https://www.theverge.com/tech/1048699/instagram-unlabeled-ai-content-recommendations-blocked</a></div>
+</div>
+</article>
+<article id="s4-2">
+<div class="a-h"><div class="a-n">16</div><h3>Waymo 将 13 至 17 岁青少年的 robotaxi 服务扩展到六座美国城市</h3></div>
+<div class="tags"><span class="tag warn">媒体 · TechCrunch 直述 Waymo 公告</span><span class="tag">2026-12-02 / 12-03 首次公开</span></div>
+<p class="lede">Waymo 于 12 月 2 日宣布，把允许青少年叫车的项目扩展到六座新的美国城市。官方称 13 至 17 岁、绑定家长或监护人账户的青少年，可在达拉斯、休斯敦、迈阿密、奥兰多、圣安东尼奥与坦帕呼叫无人驾驶 robotaxi。</p>
+<div class="body">
+<p>据 TechCrunch 报道，Waymo 于 2025 年夏季在凤凰城首次推出青少年账户，同年 9 月扩展到纳什维尔。按其指引，青少年账户必须连接到家长或监护人账户，激活后方可叫车。</p>
+<p>报道把该扩展描述为这家 Alphabet 旗下公司寻求新客户的一个例子。开放城市数量、车队规模与安全员配置等细节本期未取到官方公告原文。</p>
+</div>
+<div class="links">
+<div class="lk"><span class="lt">TechCrunch</span><a href="https://techcrunch.com/2026/12/02/waymo-is-opening-its-robotaxi-services-to-teens-in-six-more-cities/" target="_blank" rel="noopener">https://techcrunch.com/2026/12/02/waymo-is-opening-its-robotaxi-services-to-teens-in-six-more-cities/</a></div>
+</div>
+</article>
+<article id="s4-3">
+<div class="a-h"><div class="a-n">17</div><h3>OpenAI 与 Salesforce 扩大合作：Salesforce 插件进入 beta，Salesforce 侧开放 ChatGPT Enterprise 与 Codex</h3></div>
+<div class="tags"><span class="tag cross">官方已确认 · OpenAI 官方公告正文已取</span><span class="tag">2026-12-02 / 12-03 首次公开</span><span class="tag">官方口径 · 未独立验证</span></div>
+<p class="lede">OpenAI 与 Salesforce 于 12 月 2 日宣布扩大合作，把新的销售、营销与营收运营工作流带入 ChatGPT，并以 OpenAI 模型驱动更多 Salesforce 产品。官方称增强版 Salesforce 插件已进入 beta。</p>
+<div class="body">
+<p>官方称增强后的 Salesforce 插件在既有 Sales Cloud 技能之外，加入 Marketing Cloud 与 Revenue Cloud 的工作流，面向市场团队、销售团队与营收运营团队；进入 ChatGPT 后可用语音讨论客户信息，也可把持续性工作委派给 OpenAI 的主动型 agent dots。</p>
+<p>合作的对向部分为：Salesforce 将向其全部开发者与知识工作者提供 ChatGPT Enterprise 与 Codex，Salesforce 自身也将在更多产品中使用 OpenAI 模型，并扩大 ChatGPT 与 Codex 的内部使用。官方公告未披露本次合作的金额或商业条款。</p>
+</div>
+<div class="links">
+<div class="lk"><span class="lt">OpenAI 官方</span><a href="https://openai.com/index/expanding-our-salesforce-partnership" target="_blank" rel="noopener">https://openai.com/index/expanding-our-salesforce-partnership</a></div>
+</div>
+</article>
+<article id="s4-4">
+<div class="a-h"><div class="a-n">18</div><h3>Cloudflare 收购 Varlock：官方称将继续保持 MIT 协议与厂商中立</h3></div>
+<div class="tags"><span class="tag cross">官方已确认 · Cloudflare 官方博客正文已取</span><span class="tag">2026-12-02 / 12-03 首次公开</span><span class="tag">官方口径 · 未独立验证</span></div>
+<p class="lede">开源的环境变量与密钥管理工具 Varlock 于 12 月 2 日宣布加入 Cloudflare。官方称 Varlock 将继续积极开发、保持开源（MIT 协议）并对所有人保持厂商中立。</p>
+<div class="body">
+<p>官方称该工具提供 .env.schema 文件并纳入版本控制，用 JSDoc 风格的装饰器注释（例如 @required）声明类型与规则，并提供新的函数语法以从外部保险库或加密的本地文件安全加载密钥。</p>
+<p>官方给出的背景是：多数项目缺乏单一事实来源，需要拼接过期的 .env.example 文件、README、自定义校验代码与散落在仓库各处的注释；敏感 API 密钥以明文存放在开发者的 .env 文件里，经聊天工具传递，并被复制到多个看板中。官方称把这类环境配置纳入编码 agent 的工作范围后，原本脆弱的整理工作立即成为安全风险。</p>
+</div>
+<div class="links">
+<div class="lk"><span class="lt">Cloudflare 官方博客</span><a href="https://blog.cloudflare.com/varlock-joins-cloudflare/" target="_blank" rel="noopener">https://blog.cloudflare.com/varlock-joins-cloudflare/</a></div>
+</div>
+</article>
+<article id="s4-5">
+<div class="a-h"><div class="a-n">19</div><h3>Google 将 Search 的 Preferred Sources 与 Discover 的 Follows 合并为统一的 Favorites 功能</h3></div>
+<div class="tags"><span class="tag warn">媒体 · The Verge 直述，官方公告未取到</span><span class="tag">2026-12-02 / 12-03 首次公开</span></div>
+<p class="lede">Google 于 12 月 2 日上线 Favorites 功能，把 Search 中的 Preferred Sources 与 Discover 中的 Follows 合并为同一套机制。据 The Verge 报道，该改动同时覆盖 Search、Discover 与 AI Mode，用户可在此管理偏好的网站来源。</p>
+<div class="body">
+<p>官方口径显示 Favorites 面向的是「找自己常用网站」这一高频场景，与搜索结果排序本身解耦。报道同时提到另一条相关线索：The Verge 引述 Business Insider 称 Google 内部路线图显示，搜索负责人 Liz Reid 希望把 Search 转变为「个人知识 agent」，结合搜索引擎与聊天机器人及 agent 能力，并纳入用户的常用站点、订阅、第三方应用、兴趣与项目；该路线图覆盖 2027 年及以后，属未确认信息，本期仅列入线索。</p>
+</div>
+<div class="links">
+<div class="lk"><span class="lt">The Verge</span><a href="https://www.theverge.com/tech/1048580/google-favorites-search-news-discover-ai-summaries" target="_blank" rel="noopener">https://www.theverge.com/tech/1048580/google-favorites-search-news-discover-ai-summaries</a></div>
+</div>
+</article>
+</section>
+<section id="s5">
+<div class="sec-h"><span class="no">05</span><h2>技术与洞察</h2><span class="cnt">4 条 · 按重要性排列</span></div>
+<article id="s5-1">
+<div class="a-h"><div class="a-n">20</div><h3>OpenAI 经济研究报告：商业用户对大型推理模型的请求量比七个月前增长三倍</h3></div>
+<div class="tags"><span class="tag warn">发布方自研 · OpenAI 经济研究口径，未见第三方复现</span><span class="tag">2026-12-02 / 12-03 首次公开</span><span class="tag">官方口径 · 未独立验证</span></div>
+<p class="lede">OpenAI 经济研究团队于 12 月 2 日发布报告《The demand for frontier intelligence》。官方称商业用户对大型推理模型的请求量已是七个月前的三倍，研究覆盖今年先后发布的三个模型家族。</p>
+<div class="body">
+<p>官方称研究以 GPT-5.5（4 月）、GPT-5.6（7 月）与 GPT-6（9 月初）三个模型家族发布前后商业用户的行为变化为观察对象，主要结论包括：商业用户对前沿模型的请求量上升；技术岗位与部门使用前沿模型的频率更高；基准表现提升幅度更大的部门，前沿模式使用增长更快。</p>
+<p>报告数据来自 OpenAI 自有平台的用户行为，属发布方口径，且以 OpenAI 用户结构为样本，外推到全部企业 AI 需求时需谨慎。</p>
+</div>
+<div class="links">
+<div class="lk"><span class="lt">OpenAI 官方</span><a href="https://openai.com/index/the-demand-for-frontier-intelligence" target="_blank" rel="noopener">https://openai.com/index/the-demand-for-frontier-intelligence</a></div>
+</div>
+</article>
+<article id="s5-2">
+<div class="a-h"><div class="a-n">21</div><h3>EVA-Bench 推出多语扩展 EVA-Multilingual：覆盖 9 种语言的 213 个企业场景</h3></div>
+<div class="tags"><span class="tag cross">官方已确认 · Hugging Face 官方博客正文已取（9 语言 213 场景）</span><span class="tag">2026-12-02 / 12-03 首次公开</span><span class="tag">官方口径 · 未独立验证</span></div>
+<p class="lede">ServiceNow AI 于 12 月 2 日发布 EVA-Bench 的多语扩展 EVA-Multilingual，覆盖 9 种语言（含英语）的全部 213 个企业场景。官方称该扩展面向企业语音 agent 实际面对的多语言场景，并给出了六套语音 agent 系统的评测结果。</p>
+<div class="body">
+<p>官方称现有语音 agent 基准（含 EVA-Bench 初版）均以英语评估，而企业语音 agent 经常服务多语言来电者，会遇到英语中不存在的挑战：把某个字母与同音数字混淆、使用与所配置性别不一致的动词形式、或改写用户用印地语拼读出来的英文产品名。</p>
+<p>官方说明其对 EVA 数据与指标的调整，以及这些错误的具体表现，并称已对六套语音 agent 系统给出结果。逐系统的分数与语言维度对照本期未逐项抄录。</p>
+</div>
+<div class="links">
+<div class="lk"><span class="lt">Hugging Face 官方博客</span><a href="https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual" target="_blank" rel="noopener">https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual</a></div>
+</div>
+</article>
+<article id="s5-3">
+<div class="a-h"><div class="a-n">22</div><h3>Voice Code Bench 进入 Open ASR Leaderboard：官方称两个词错误率相近的模型实体匹配率相差 8.5 个百分点</h3></div>
+<div class="tags"><span class="tag cross">官方已确认 · Hugging Face 官方博客正文已取（Qwen3.8-27B 评审）</span><span class="tag">2026-12-02 / 12-03 首次公开</span><span class="tag">官方口径 · 未独立验证</span></div>
+<p class="lede">BeSimple 构建的 Voice Code Bench 已并入 Hugging Face Open ASR Leaderboard 的英文短音频结果。官方称该基准含 300 段人工录制的英文职场音频与 1,482 个标注值，排行榜在词错误率之外同时报告关键令牌实体匹配率。</p>
+<div class="body">
+<p>官方给出的动机是：词错误率把所有词等同看待，但邮箱地址、命令行参数、账户标识、URL、日期、文件路径、金额、产品编码与度量值等关键实体一旦出错，下游系统就无法正确执行。</p>
+<p>官方称 Whisper large-v3 与 Parakeet TDT 0.6B v3 在同一批录音上的词错误率都接近 10%，但实体匹配率分别为 87.31% 与 78.81%，相差 8.5 个百分点。评分使用固定版本的开放权重 Qwen3.8-27B 作为评审模型，只要能从转写中还原出该值即计分。</p>
+</div>
+<div class="links">
+<div class="lk"><span class="lt">Hugging Face 官方博客</span><a href="https://huggingface.co/blog/voice-code-bench" target="_blank" rel="noopener">https://huggingface.co/blog/voice-code-bench</a></div>
+</div>
+</article>
+<article id="s5-4">
+<div class="a-h"><div class="a-n">23</div><h3>NVIDIA 与美国能源部回顾 Genesis Mission 一年：官方称已从 5,000 余份提案中启动数百个项目</h3></div>
+<div class="tags"><span class="tag cross">官方已确认 · NVIDIA 官方博客正文已取</span><span class="tag">2026-12-02 / 12-03 首次公开</span><span class="tag">官方口径 · 未独立验证</span></div>
+<p class="lede">美国能源部（DOE）副部长 Darío Gil 与 NVIDIA 超大规模与高性能计算副总裁 Ian Buck 于 12 月 2 日在 GTC 华盛顿「新兴技术驱动科学突破」炉边对话中回顾 Genesis Mission 的第一年。官方称该项目一年间已从行政命令推进到覆盖聚变能源、关键材料等方向的数百个在研项目。</p>
+<div class="body">
+<p>官方称该项目从 5,000 余份提案中遴选，已启动数百个项目，并被 DOE 称为该部门历史上规模最大的响应；Gil 的核心表述是，这一场计算革命将改变美国科学与工程的实践方式。</p>
+<p>同期 NVIDIA 官方博客还记录了黄仁勋在 GTC 华盛顿加入「agent 时代的安全与保障」专题讨论，参与方包括 NVIDIA、Hugging Face、CrowdStrike、Palantir 与美国战争部；黄仁勋的表述是安全与能力并非取舍关系，agent 需要最小权限与持续监控构成的「力场」，并应在数字孪生中完成训练与测试再部署。</p>
+</div>
+<div class="links">
+<div class="lk"><span class="lt">NVIDIA 官方博客</span><a href="https://blogs.nvidia.com/blog/doe-genesis-mission-gtc-dc-26/" target="_blank" rel="noopener">https://blogs.nvidia.com/blog/doe-genesis-mission-gtc-dc-26/</a></div>
+<div class="lk"><span class="lt">NVIDIA 官方博客</span><a href="https://blogs.nvidia.com/blog/jensen-huang-agent-safety-panel-gtc-dc/" target="_blank" rel="noopener">https://blogs.nvidia.com/blog/jensen-huang-agent-safety-panel-gtc-dc/</a></div>
+</div>
+</article>
+</section>
+<section id="s6">
+<div class="sec-h"><span class="no">06</span><h2>行业动态</h2><span class="cnt">3 条 · 按重要性排列</span></div>
+<article id="s6-1">
+<div class="a-h"><div class="a-n">24</div><h3>Jeff Dean 的新公司 Discovery Loop 获 12 亿美元种子轮</h3></div>
+<div class="tags"><span class="tag warn">媒体 · TechCrunch 直述，公司公告原文未取到</span><span class="tag">2026-12-02 / 12-03 首次公开</span></div>
+<p class="lede">Google 前首席科学家 Jeff Dean 于 12 月 2 日宣布，其新公司 Discovery Loop 完成 12 亿美元种子轮融资。据 TechCrunch 报道，该轮由 Radical Ventures 与 Khosla Ventures 领投。</p>
+<div class="body">
+<p>报道称参投方还包括 Lightspeed、Kleiner Perkins、Doerr Capital 以及 Google 母公司 Alphabet，并含 200 余位天使投资人，包括 Geoffrey Hinton、Yann LeCun、John Hennessy、Jennifer Doudna、Fei-Fei Li、Raquel Urtasun 与 Vint Cerf。</p>
+<p>报道称 Dean 于 8 月离职创办该公司，联合创始团队包括 Sanjay Ghemawat、Quoc Le 与 Oriol Vinyals；经 400 场面试后团队现有 43 人。官方口径称 Discovery Loop 为公益公司，目标是以更快的速度把科学技术的益处带给世界；Dean 未透露具体产品方向，但提到团队已自建可扩展的版本控制系统与分布式文件系统等基础设施。融资金额为媒体报道口径，未取到公司公告原文。</p>
+</div>
+<div class="links">
+<div class="lk"><span class="lt">TechCrunch</span><a href="https://techcrunch.com/2026/12/02/jeff-deans-new-startup-discovery-loop-raises-whopping-1-2b-seed/" target="_blank" rel="noopener">https://techcrunch.com/2026/12/02/jeff-deans-new-startup-discovery-loop-raises-whopping-1-2b-seed/</a></div>
+</div>
+</article>
+<article id="s6-2">
+<div class="a-h"><div class="a-n">25</div><h3>Google 宣布在佐治亚州 Columbia County 投资 170 亿美元建设数据中心园区</h3></div>
+<div class="tags"><span class="tag cross">官方已确认 · Google 官方博客正文已取</span><span class="tag">2026-12-02 / 12-03 首次公开</span><span class="tag">官方口径 · 未独立验证</span></div>
+<p class="lede">Google 于 12 月 2 日宣布在美国佐治亚州 Columbia County 投资 170 亿美元建设新的数据中心园区。官方称该投资将带来直接的的经济效益，包括数千个建设岗位与 450 个长期运营岗位。</p>
+<div class="body">
+<p>官方称其在佐治亚州已有近 20 年的办公与数据中心布局，本次同时把该州的能源影响基金扩大到 1,500 万美元，用于支持房屋防风雨改造、能效升级等降低居民电费的项目，并向佐治亚州全州每一个 IBEW／NECA 学徒培训中心提供 100 万美元支持。</p>
+<p>官方给出的培训目标是到 2030 年培训超过 2,700 名新学徒，并使佐治亚州预计的电工人才管线提升 120% 以上。投资额、岗位数与管线比例均为发布方口径，未取到第三方核验。</p>
+</div>
+<div class="links">
+<div class="lk"><span class="lt">Google 官方博客</span><a href="https://blog.google/innovation-and-ai/infrastructure-and-cloud/global-network/columbia-county-georgia/" target="_blank" rel="noopener">https://blog.google/innovation-and-ai/infrastructure-and-cloud/global-network/columbia-county-georgia/</a></div>
+</div>
+</article>
+<article id="s6-3">
+<div class="a-h"><div class="a-n">26</div><h3>NVIDIA 官方博客记录 GTC 华盛顿现场披露的 agent 安全与算力议题</h3></div>
+<div class="tags"><span class="tag cross">官方已确认 · NVIDIA 官方博客正文已取</span><span class="tag">2026-12-02 / 12-03 首次公开</span></div>
+<p class="lede">NVIDIA 官方博客于 12 月 2 日记录了 GTC 华盛顿场次的三项披露：DOE 与 NVIDIA 对 Genesis Mission 一年的复盘、黄仁勋加入 agent 安全专题讨论，以及 GTC 期间发布的 Kyber Galaxy 轨道计算平台与 DSX POD 容器化基础设施。</p>
+<div class="body">
+<p>黄仁勋在专题讨论中的表述包括：安全与能力不是取舍关系；运行、监控与装备 agent 的系统需要最小权限与持续监控构成的「力场」；agent 应像机器人一样先在数字孪生中完成红蓝对抗训练与测试再部署；以及 Kyber Galaxy 是一台「将要进入太空」的太阳能供电、辐射冷却的超级计算机。</p>
+<p>该条目为现场披露的官方记录性内容，与第 23 条同源、侧重产品与工程口径，两条并存以便分别呈现项目进展与 agent 安全论述。Kyber Galaxy 的详细参数已在 EP038 收录，本期不重复。</p>
+</div>
+<div class="links">
+<div class="lk"><span class="lt">NVIDIA 官方博客</span><a href="https://blogs.nvidia.com/blog/jensen-huang-agent-safety-panel-gtc-dc/" target="_blank" rel="noopener">https://blogs.nvidia.com/blog/jensen-huang-agent-safety-panel-gtc-dc/</a></div>
+<div class="lk"><span class="lt">NVIDIA 官方博客</span><a href="https://blogs.nvidia.com/blog/doe-genesis-mission-gtc-dc-26/" target="_blank" rel="noopener">https://blogs.nvidia.com/blog/doe-genesis-mission-gtc-dc-26/</a></div>
+</div>
+</article>
+</section>
+<section id="s7">
+<div class="sec-h"><span class="no">07</span><h2>安全事件</h2><span class="cnt">3 条 · 按重要性排列</span></div>
+<article id="s7-1">
+<div class="a-h"><div class="a-n">27</div><h3>Perplexity 披露遭自主 AI 黑客攻击：攻击者使用开源框架 Cairn 批量尝试提权</h3></div>
+<div class="tags"><span class="tag warn">媒体 · TechCrunch 转述，Perplexity 复盘原文未取到</span><span class="tag">2026-12-02 / 12-03 首次公开</span></div>
+<p class="lede">Perplexity 于 12 月 2 日发布详细的事后复盘，称其在 11 月第一周击退了一场持续数天的 AI 驱动的网络攻击。据 TechCrunch 报道，攻击者先花费数天悄悄收集凭据，随后向 Perplexity 服务器大量发送提权尝试，目标是获得足够权限以劫持公司的 Amazon Bedrock 账户。</p>
+<div class="body">
+<p>报道称关键的转折是 Perplexity 定位到其中一个指挥控制服务器，该服务器被公开暴露在互联网上，因此公司得以获得异常完整的攻击视图。攻击使用了名为 Cairn 的开源框架，与近期造成大量麻烦的 Artex 框架类似。</p>
+<p>报道还称至少有另外两家公司遭遇了类似攻击，报告中仅以「Company A」与「Company B」指代，目标同样是攻陷可访问前沿模型的账户。Perplexity 称已成功化解攻击。攻击方身份、得手数据范围与是否已发生数据外泄，官方复盘原文本期未取到。</p>
+</div>
+<div class="links">
+<div class="lk"><span class="lt">TechCrunch</span><a href="https://techcrunch.com/2026/12/02/perplexity-caught-an-autonomous-ai-hacker-trying-to-steal-tokens/" target="_blank" rel="noopener">https://techcrunch.com/2026/12/02/perplexity-caught-an-autonomous-ai-hacker-trying-to-steal-tokens/</a></div>
+</div>
+</article>
+<article id="s7-2">
+<div class="a-h"><div class="a-n">28</div><h3>黑客组织 Redwave 声称窃取 LifeStance Health 平台 210 万条用户数据</h3></div>
+<div class="tags"><span class="tag warn">媒体 · TechCrunch 转述，涉事供应商身份未明</span><span class="tag">2026-12-02 / 12-03 首次公开</span></div>
+<p class="lede">一个自称 Redwire 的黑客组织于 12 月 2 日声称对心理健康在线远程医疗平台 LifeStance Health 造成数据泄露，影响 210 万名用户。据 TechCrunch 报道，患者在 12 月 2 日夜间收到该组织的邮件，邮件由被入侵的邮箱发出而非 LifeStance 官方发出。</p>
+<div class="body">
+<p>LifeStance 发言人向 TechCrunch 确认，公司确实发生了一起涉及某未具名第三方营销供应商的数据泄露，表示「近期我们获悉某第三方通过第三方站点未经授权访问了部分 LifeStance 数据，目前没有迹象表明患者的电子健康记录被访问」，并称调查仍在进行。</p>
+<p>报道称已被 TechCrunch 核对的泄露数据包含患者姓名、邮箱地址、电话号码及患者转诊来源，部分记录含心理健康提供者的姓名；黑客邮件中称窃取了患者保险承保方与预约日期。LifeStance 官网称其软件被全美 8,000 多家心理健康服务方使用。数据是否已实际售出、是否含未健康记录但仍属敏感的健康相关数据，官方尚未定论。</p>
+</div>
+<div class="links">
+<div class="lk"><span class="lt">TechCrunch</span><a href="https://techcrunch.com/2026/12/02/hacking-group-claims-data-breach-at-therapy-platform-lifestance-by-mass-emailing-patients/" target="_blank" rel="noopener">https://techcrunch.com/2026/12/02/hacking-group-claims-data-breach-at-therapy-platform-lifestance-by-mass-emailing-patients/</a></div>
+</div>
+</article>
+<article id="s7-3">
+<div class="a-h"><div class="a-n">29</div><h3>CISA 发布国防关键基础设施社区协调指南：由美国陆军、CISA 与联邦伙伴共同制定</h3></div>
+<div class="tags"><span class="tag cross">官方已确认 · CISA 官方资源页正文已取</span><span class="tag">2026-12-02 / 12-03 首次公开</span></div>
+<p class="lede">美国网络安全和基础设施安全局（CISA）于 12 月 2 日发布《Defense Critical Infrastructure Community Coordination Guide》。官方称该指南由美国陆军、CISA 与联邦伙伴共同制定，目标是改善军事设施与关键基础设施所有方、运营方及地方部门之间的协调。</p>
+<div class="body">
+<p>指南的适用范围覆盖电力、水务、交通、通信、燃料等由私营公用事业、商业伙伴与地方政府拥有运营的基础设施，官方将这些设施列为军事设施的依赖项。</p>
+<p>指南的协调对象还包括地方执法部门、应急响应人员、州级官员及其他相关方。指南全文为外部公开发布物，本期未逐条抄录其协调机制与检查清单。</p>
+</div>
+<div class="links">
+<div class="lk"><span class="lt">CISA 官方</span><a href="https://www.cisa.gov/resources-tools/resources/defense-critical-infrastructure-community-coordination-guide" target="_blank" rel="noopener">https://www.cisa.gov/resources-tools/resources/defense-critical-infrastructure-community-coordination-guide</a></div>
+</div>
+</article>
+</section>
+<section id="s8">
+<div class="sec-h"><span class="no">08</span><h2>前瞻与传闻</h2><span class="cnt">3 条 · 按重要性排列</span></div>
+<article id="s8-1">
+<div class="a-h"><div class="a-n">30</div><h3>传闻称 Claude 已可通过 Apple Watch 语音调用 —— 单一来源 · 未核实。仅见 TechCrunch 标题与链接，正文未取到，能力范围、地区与支持机型均不明</h3></div>
+<div class="tags"><span class="tag warn">单一来源 · 未核实</span><span class="tag">2026-12-02 / 12-03 首次公开</span></div>
+</article>
+<article id="s8-2">
+<div class="a-h"><div class="a-n">31</div><h3>传闻称 Fish Audio S3 Pro 与 Transcribe 2 Pro 在 Vercel AI Gateway 上限时免费 —— 单一来源 · 未核实。官方 changelog 正文两次抓取超时，限免的起止日期与适用范围未取到</h3></div>
+<div class="tags"><span class="tag warn">单一来源 · 未核实</span><span class="tag">2026-12-02 / 12-03 首次公开</span></div>
+</article>
+<article id="s8-3">
+<div class="a-h"><div class="a-n">32</div><h3>传闻称 Google 计划把 Search 改造为「个人知识 agent」 —— 单一来源 · 未核实。据 The Verge 引述 Business Insider 看到的内部路线图，覆盖 2027 年及以后</h3></div>
+<div class="tags"><span class="tag warn">单一来源 · 未核实</span><span class="tag">2026-12-02 / 12-03 首次公开</span></div>
+</article>
+</section>
+<section id="s9">
+<div class="sec-h"><span class="no">09</span><h2>后续追踪</h2><span class="cnt">连续事件</span></div>
+<article class="track">
+<div class="a-h"><div class="a-n">→</div><h3>黄仁勋涉华与听证系列：12-01 赴众议院委员会领衔人闭门作证近 12 小时、12-02 参议员 Sanders 在参议院宣布 AI 为国家紧急状态</h3></div>
+<p class="lede">12-03 将出席参议院银行委员会公开听证</p>
+<div class="body"><p>国会三个委员会结论与 H200 对华销售调查</p></div>
+</article>
+<article class="track">
+<div class="a-h"><div class="a-n">→</div><h3>Claude 本地部署：本期 AWS AI Factories 与 Bedrock 双通道上线，Nitro v7 提供硬件级隔离</h3></div>
+<p class="lede">本期无新增</p>
+<div class="body"><p>on-premises 形态的定价、可用区域、企业版功能边界与 Anthropic 侧官方公告原文</p></div>
+</article>
+<article class="track">
+<div class="a-h"><div class="a-n">→</div><h3>Gemini 4 Live 与 Live Translate：本期随 Gemini 4 家族上线，官方称速度为上一代三倍并新增 proactive video</h3></div>
+<p class="lede">本期无新增</p>
+<div class="body"><p>具体延迟数值、翻译语种覆盖与 Gemini Live API 的定价</p></div>
+</article>
+<article class="track">
+<div class="a-h"><div class="a-n">→</div><h3>OpenAI Dots：9 月首发仅限 Pro 层与 Business Premium／Enterprise，本期开放至 Plus 全球并扩展至 EEA／英国／瑞士</h3></div>
+<p class="lede">据 The Verge 每月价格下降 80 美元</p>
+<div class="body"><p>Plus 层并发与额度限制、企业版默认启用后的可配置范围</p></div>
+</article>
+<article class="track">
+<div class="a-h"><div class="a-n">→</div><h3>GitHub 平台限额与合规变更：本期公布 2027-01-05 平台限额、2027-01-01 计费用量报告 24 个月上限、2027-02-01 拒绝 OAuth fragment 回调</h3></div>
+<p class="lede">本期无新增</p>
+<div class="body"><p>三项变更的迁移窗口与大型企业的定制限额分配情况</p></div>
+</article>
+<article class="track">
+<div class="a-h"><div class="a-n">→</div><h3>CellGemma：本期补入 EP038 已取到但未收录的原文，官方称已识别使耐药肿瘤对 CAR-T 敏感的候选药物并在实验室验证</h3></div>
+<p class="lede">本期无新增</p>
+<div class="body"><p>权重下载入口、许可条款与第三方复现</p></div>
+</article>
+<article class="track">
+<div class="a-h"><div class="a-n">→</div><h3>Anthropic IPO：EP026 报道合计募资 813 亿美元与创始人套现 19.5 亿美元（均为媒体口径）</h3></div>
+<p class="lede">本期无新增一手上市文件</p>
+<div class="body"><p>首份 10-Q、SEC EDGAR 原文与算力承诺的风险因素口径</p></div>
+</article>
+<article class="track">
+<div class="a-h"><div class="a-n">→</div><h3>CISA 通告与 agentic 攻击：12-01 新增 2 个在野利用漏洞并首次系统点名 5 个 AOF 框架，12-02 Perplexity 披露使用开源框架 Cairn 的自主 AI 攻击</h3></div>
+<p class="lede">本期无新增官方受保护建议</p>
+<div class="body"><p>Cairn 与 Artex 的版本、受影响产品与被利用的默认配置</p></div>
+</article>
+<article class="track">
+<div class="a-h"><div class="a-n">→</div><h3>LifeStance 数据泄露：12-02 黑客组织 Redwire 声称影响 210 万用户，LifeStance 确认第三方营销供应商被入侵</h3></div>
+<p class="lede">本期无新增</p>
+<div class="body"><p>涉事供应商身份、是否进入州总检察长通报流程与受影响用户通知范围</p></div>
+</article>
+</section>
+<section id="s10">
+<div class="sec-h"><span class="no">10</span><h2>编辑备注</h2><span class="cnt">采集限制与口径</span></div>
+<div class="body">
+<p><strong>本期真实检索时间窗</strong>：主窗 2026-12-02 07:00 — 2026-12-03 07:00（Asia/Shanghai），补扫窗 2026-11-30 07:00 — 2026-12-03 07:00，均以事件首次公开时间为准。第 14、25、26 条及「前瞻与传闻」中的 Claude on Apple Watch 一条来自 72 小时补扫窗，其余条目落在 24 小时主窗。</p>
+<p><strong>与 EP038 的去重</strong>：EP038（2026-12-02）已收录 NVIDIA Kyber Galaxy 与 Vera Rubin、OpenAI 与 AWS re:Invent 合作、黄仁勋众议院听证、GitHub Copilot 定向组织模型规则关闭、Claude Opus 4.8 弃用、GitHub 命令面板、Copilot for JetBrains、NVIDIA GeoNeMo、Amazon Ergo、Nemotron、Google 搜索历史训练控制、Meta Muse Charm、Motional 拉斯维加斯、Gray Swan、Anthropic 格密码学、ChatGPT 定位速写本作者、Jio 与 Accenture、Ora、Aries Global、Eon、CISA KEV 新增、CISA agentic offensive frameworks、Character.AI 数据拍卖、Google Authenticator 等 27 条；本期不重复收录。Motional 拉斯维加斯、Jio 与 Accenture 合资、Ora 融资等在 12-02 晚间的原始发布晚于 EP038 截止时点，本期按去重原则不再收录，仅保留相关追踪。</p>
+<p><strong>事实核查门槛（13.4）</strong>：公开版完整条目均达到「官方已确认」或「多源交叉」；第 1、3、4、16、17、20、24、27、28 条以 TechCrunch 媒体报道为主，其中第 3 条有 OpenAI 官方公告交叉、第 2、15 条有官方与媒体双源、第 23、26 条为 NVIDIA 官方博客原始记录；「前瞻与传闻」三条均为单一来源未核实，只保留标题与链接，不展开细节。所有官方宣称数据（Gemini 4 Live 三倍速度、NVIDIA 10 倍性能口径、Perplexity 实体匹配 87.31%／78.81%、Google 170 亿美元投资与 450 个岗位、Discovery Loop 12 亿美元融资、AWS Nitro v7 隔离能力）均标注发布方口径，未表述为已独立验证的事实。</p>
+<p><strong>采集限制（一手源不可用项）</strong>：Anthropic 官方 feed、Meta AI Blog、Mistral、Hugging Face Papers、Microsoft AI Blog、xAI、Modal、OpenRouter、VentureBeat、Baseten、Cohere、arXiv cs.AI／cs.CL／cs.LG／cs.SE／cs.CR、LangChain RSS、Ollama、Replicate、Together 本期均返回空响应、解析失败或窗口内 0 条，故本期无「技术与洞察」类的 arXiv 预印本条目。实际抓取成功并逐条核读的一手源为：OpenAI 官方博客、GitHub Changelog、NVIDIA 官方博客、Google 官方博客与 DeepMind 博客、Hugging Face 官方博客、Cloudflare 官方博客、CISA 官方资源页、Vercel changelog；二级源为 TechCrunch 与 The Verge。</p>
+<p><strong>单条抓取失败与未收录项</strong>：Vercel changelog 的「Fish Audio S3 Pro 与 Transcribe 2 Pro 限时免费」两次抓取超时，仅进线索雷达；GitHub OAuth redirect URI 片段弃用条目在首轮抓取阶段曾两次超时，重试后已取到原文并收录为第 10 条。GitHub 平台限额条目的 changelog 实际发布日期为 2026-12-01，落在 72 小时补扫窗，但因官方公告本身针对 2027-01-05 生效，本期仍按主窗条目处理。</p>
+<p><strong>NotebookLM 使用情况</strong>：本期已建立网关会话（连接 057b3827-77b7-4f3e-9d20-a13f973b4065），<code>notebooklm-notebook-create</code> 返回 504「Remote MCP tool call timed out」（tool_timeout），按例程 13.5 先退避重试一次，仍为同类失败后熔断，降级为「直接检索 + 人工草拟 + 逐条原文核读」。正文未使用任何 NotebookLM 归纳结论，全部条目基于抓取到的原始页面文本撰写。建议由工程侧（丁仪）核查该连接的远程工具调用超时与限流策略。</p>
+<p><strong>本期为 EP039 正刊</strong>：按例程 13.2「漏跑不排队、一次只补一期」口径，EP038（2026-12-02）为上一期补跑期，本期为 2026-12-03 正刊；2026-11-22 至 2026-12-01 的例程停摆缺口仍在 EP038 的待确认项中，待罗辑决定，本期未做处理。</p>
+</div></section>
+
+</main>
+</div>
+</div>
+</body>
+</html>
