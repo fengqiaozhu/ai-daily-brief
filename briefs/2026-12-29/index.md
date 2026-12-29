@@ -21,6 +21,7 @@
 - 美国 AI 出口管制现代化法案：特朗普拒签但允许其生效
 - Ansible 官方 Galaxy 仓库遭大规模泄露
 - Cybertofue 发布 72.9M 推理模型 Superintelligence 1
+- arXiv cs.AI 2026-12-28 提交：《Don't Let the Agent Choose the Evidence: AgentBounds for Preventing Out-of-Scope Actions》《The Cost of Autonomy for AI Agents with Hidden Errors》《Reelvolve: Recursively Self-Evolving Code-Video Agents》
 
 ## 要闻
 
@@ -97,16 +98,17 @@ Thinking Machines Lab 在 2026-12-23 的官方博客中说明：长程强化学�
 
 - Thinking Machines Lab 官方博客：https://thinkingmachines.ai/blog/taming-reward-seeking/
 
-## 线索雷达
+## 前瞻与传闻
 
-以下条目仅有单一来源或尚未取得官方原文，按 13.4 只保留标题、来源链接与日期，不展开细节、不写推断。
+**线索雷达**：以下条目仅有单一来源或尚未取得官方原文，按 13.4 只保留标题、来源链接与日期，不展开细节、不写推断。
 
-- Anthropic 发布 Claude 办公套件（文档／幻灯片方向）— The Verge，2026-12-29 — https://www.theverge.com/ai-artificial-intelligence/1058674/claude-docs-slides-office-suite-ai-
-- Sony 更新 PlayStation 隐私政策，加入用户无法退出的 AI 训练条款 — The Verge，2026-12-29 — https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training
-- 美国 AI 出口管制现代化法案：特朗普拒签但允许其生效 — The Verge，2026-12-28 — https://www.theverge.com/ai-artificial-intelligence/1062867/trump-export-controls-modernization
-- Ansible 官方 Galaxy 仓库遭大规模泄露 — lava.security，2026-12-28 — https://lava.security/blog/ansible-galaxy-compromise
-- Cybertofue 发布 72.9M 推理模型 Superintelligence 1 — MarkTechpost，2026-12-27 — https://www.marktechpost.com/2026/12/27/cybertofue-superintelligence-1-release/
-- arXiv cs.AI 2026-12-28 提交：《Don't Let the Agent Choose the Evidence: AgentBounds for Preventing Out-of-Scope Actions》《The Cost of Autonomy for AI Agents with Hidden Errors》《Reelvolve: Recursively Self-Evolving Code-Video Agents》 — https://arxiv.org/list/cs.AI/recent
+- **Anthropic 发布 Claude 办公套件（文档／幻灯片方向）— The Verge，2026-12-29** — https://www.theverge.com/ai-artificial-intelligence/1058674/claude-docs-slides-office-suite-ai-
+- **Sony 更新 PlayStation 隐私政策，加入用户无法退出的 AI 训练条款** — The Verge，2026-12-29 — https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training
+- **美国 AI 出口管制现代化法案：特朗普拒签但允许其生效** — The Verge，2026-12-28 — https://www.theverge.com/ai-artificial-intelligence/1062867/trump-export-controls-modernization
+- **Ansible 官方 Galaxy 仓库遭大规模泄露** — lava.security，2026-12-28 — https://lava.security/blog/ansible-galaxy-compromise
+- **Cybertofue 发布 72.9M 推理模型 Superintelligence 1** — MarkTechpost，2026-12-27 — https://www.marktechpost.com/2026/12/27/cybertofue-superintelligence-1-release/
+- **arXiv cs.AI 2026-12-28 提交：《Don't Let the Agent Choose the Evidence: AgentBounds for Preventing Out-of-Scope Actions》《The Cost of Autonomy for AI Agents with Hidden Errors》《Reelvolve: Recursively Self-Evolving Code-Video Agents》** — https://arxiv.org/list/cs.AI/recent
+
 
 ## 后续追踪
 
