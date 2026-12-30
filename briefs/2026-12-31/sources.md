@@ -43,7 +43,7 @@
 - 直接抓取成功的源站（20 个，含 12 个 RSS 源）：OpenAI News RSS、Verge AI／Policy／Tech RSS、MarkTechPost RSS、量子位 RSS、Hacker News RSS、AWS ML Blog RSS、GitHub Blog RSS、Simon Willison Atom、The Information RSS、InfoQ AI Feed、arXiv API、GitHub REST API、plus 13 篇正文页面。
 - 抓取成功但本期无新增条目的源站：OpenAI News、DeepMind、OpenAI Status、Anthropic Status、Cloudflare AI、NVIDIA、HF Blog、Together AI、Microsoft、Google AI 12 月汇总（上一期已作为条目 6 报道）、The Verge Tech 非 AI 条目、InfoQ AI。
 - 不可达或受限源站：techcrunch.com（000）、venturebeat.com（429）、blog.google AI／安全 RSS（000）、artificialanalysis.ai RSS（000）、langchain.dev/blog RSS（返回 HTML）、机器之心 RSS（返回 HTML）、llamaindex.ai RSS（404）、mistral.ai/news RSS（404）、anthropic.com/news RSS（404）、meta.ai/blog RSS（401）、replicate.com/blog RSS（404）、The Information 正文链接（403，全部条目）、Washington Post（连接重置）、AWS 两篇案例正文（JS 渲染，正文事实取自同源 RSS 摘要）。
-- 外链核验：正文与雷达共 27 个唯一链接于发布前逐一访问，16 个 HTTP 200，7 个 403（已标注「需人工打开」），1 个未直接打开（The Information RSS 中提取的 FT 链接）。
+- 外链核验：正文母版共 29 个唯一链接，本清单合计 32 个唯一链接，已于发布前及发布后自检逐一访问 —— 21 个 HTTP 200；10 个 403（The Information ×6、Arena 榜单页、androidauthority，以及并行探测时限流的 MarkTechPost ×2，该两条改串行复核后均为 200）；1 个未直接打开（FT 原文链接，连接被阻断）。403 项均已标注「需人工打开」或「未直接打开」，无 404 失效链接。
 
 ## 连续事件记录（本期更新）
 
