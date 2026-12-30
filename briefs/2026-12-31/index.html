@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 早报 · 2026-12-31 — 全球人工智能情报日报</title>
+<meta name="description" content="2026-12-31 AI 早报：Google 披露的 Gemini 代码失窃案进入执法阶段：FBI 介入调查，被盗是否包含权重仍未说明、Google Cloud 开源 SpannerCG：面向编码 Agent 的共享代码图，官方称可省最多 50% token、高德发布具身仿真平台 ABot-Sim 0，开放 3500+ 物体与场景资产，仿真数据微调后真机成功率超 90%、阿里发布 Qwen-Image-3.5：主打 100+ 轮连续图像编辑，Arena 单图编辑 1481 分，权重未开放 等 9 条已核实动态与线索雷达。">
+<style>
+:root{
+  --bg:#070a12; --bg2:#0b1020; --panel:rgba(255,255,255,.045); --panel2:rgba(255,255,255,.028);
+  --line:rgba(255,255,255,.10); --line2:rgba(255,255,255,.06);
+  --tx:#e8ecf6; --tx2:#a8b2c8; --tx3:#6f7b93;
+  --cy:#4de3ff; --vi:#a97bff; --pk:#ff77c8; --gr:#5df2a0; --am:#ffca6b; --rd:#ff7a7a;
+  --grad:linear-gradient(115deg,var(--cy),var(--vi) 48%,var(--pk));
+  --r:16px; --sh:0 18px 50px -24px rgba(0,0,0,.9);
+  --mono:"SFMono-Regular",ui-monospace,Menlo,Consolas,"Liberation Mono",monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",Roboto,Helvetica,Arial,sans-serif;
+  --serif:"Noto Serif SC","Songti SC",Georgia,"Times New Roman",serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+    radial-gradient(1100px 640px at 12% -8%,rgba(77,227,255,.16),transparent 60%),
+    radial-gradient(1000px 620px at 92% 4%,rgba(169,123,255,.15),transparent 62%),
+    radial-gradient(900px 600px at 50% 108%,rgba(255,119,200,.09),transparent 60%),
+    var(--bg);
+  color:var(--tx);font-family:var(--sans);line-height:1.72;
+  -webkit-font-smoothing:antialiased;letter-spacing:.005em;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;
+  background-image:linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px);
+  background-size:64px 64px;mask-image:radial-gradient(1100px 700px at 50% 0%,#000,transparent 78%);
+}
+.wrap{position:relative;z-index:1;max-width:1280px;margin:0 auto;padding:0 28px 90px}
+
+/* ---------- masthead ---------- */
+.mast{padding:64px 0 30px;border-bottom:1px solid var(--line2);margin-bottom:34px}
+.kicker{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--cy);margin-bottom:18px}
+.kicker::before{content:"";width:26px;height:1px;background:var(--grad)}
+h1{
+  margin:0 0 14px;font-family:var(--serif);font-weight:800;line-height:1.06;letter-spacing:-.02em;
+  font-size:clamp(38px,6.2vw,80px);background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.sub{color:var(--tx2);font-size:clamp(15px,1.5vw,18px);max-width:78ch;margin:0 0 22px}
+.meta{display:flex;flex-wrap:wrap;gap:9px}
+.chip{
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;color:var(--tx2);
+  background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px 13px;backdrop-filter:blur(8px);
+}
+.chip b{color:var(--tx);font-weight:600}
+.chip.live{border-color:rgba(93,242,160,.4);color:var(--gr)}
+.chip.live::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--gr);margin-right:7px;vertical-align:1px;box-shadow:0 0 0 3px rgba(93,242,160,.16)}
+
+/* ---------- stat strip ---------- */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:26px 0 40px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;backdrop-filter:blur(10px);box-shadow:var(--sh)}
+.stat .n{font-family:var(--mono);font-size:30px;font-weight:700;line-height:1;letter-spacing:-.02em}
+.stat .l{margin-top:7px;font-size:12.5px;color:var(--tx3);letter-spacing:.06em}
+.stat.c1 .n{color:var(--cy)}.stat.c2 .n{color:var(--vi)}.stat.c3 .n{color:var(--pk)}.stat.c4 .n{color:var(--gr)}
+
+/* ---------- layout ---------- */
+.grid{display:grid;grid-template-columns:250px minmax(0,1fr);gap:42px;align-items:start}
+nav.toc{position:sticky;top:22px;font-size:13px}
+nav.toc .lbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.22em;color:var(--tx3);text-transform:uppercase;margin-bottom:12px}
+nav.toc a{display:block;color:var(--tx2);text-decoration:none;padding:6px 0 6px 13px;border-left:1px solid var(--line);transition:.18s}
+nav.toc a:hover{color:var(--cy);border-left-color:var(--cy);padding-left:16px}
+nav.toc a span{font-family:var(--mono);color:var(--tx3);font-size:11px;margin-right:8px}
+
+/* ---------- sections ---------- */
+section{margin-bottom:56px;scroll-margin-top:20px}
+.sec-h{display:flex;align-items:baseline;gap:14px;margin-bottom:22px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.sec-h .no{font-family:var(--mono);font-size:12px;color:var(--cy);letter-spacing:.14em}
+.sec-h h2{margin:0;font-family:var(--serif);font-size:clamp(23px,3vw,31px);letter-spacing:-.01em}
+.sec-h .cnt{margin-left:auto;font-family:var(--mono);font-size:11.5px;color:var(--tx3)}
+
+/* ---------- article ---------- */
+article{
+  background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:var(--r);
+  padding:26px 28px 22px;margin-bottom:18px;box-shadow:var(--sh);transition:.22s;position:relative;overflow:hidden;
+}
+article::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--grad);opacity:.75}
+article:hover{border-color:rgba(255,255,255,.19);transform:translateY(-2px)}
+.a-h{display:flex;gap:13px;align-items:flex-start;margin-bottom:4px}
+.a-n{font-family:var(--mono);font-size:26px;font-weight:700;color:transparent;background:var(--grad);-webkit-background-clip:text;background-clip:text;line-height:1.15;min-width:34px}
+article h3{margin:0;font-size:clamp(17px,1.9vw,21.5px);line-height:1.44;letter-spacing:-.005em;font-weight:700}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 0}
+.tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;padding:3px 9px;border-radius:5px;border:1px solid var(--line);color:var(--tx3)}
+.tag.ok{border-color:rgba(93,242,160,.45);color:var(--gr);background:rgba(93,242,160,.08)}
+.tag.cross{border-color:rgba(77,227,255,.45);color:var(--cy);background:rgba(77,227,255,.08)}
+.tag.pend{border-color:rgba(255,202,107,.42);color:var(--am);background:rgba(255,202,107,.07)}
+.lede{
+  margin:16px 0 0;font-family:var(--serif);font-size:16.4px;line-height:1.86;color:#eef2fb;
+  border-left:2px solid rgba(169,123,255,.45);padding-left:17px;
+}
+.lede::first-letter{font-size:1.05em}
+.body{margin-top:16px;color:var(--tx2);font-size:14.6px}
+.body p{margin:0 0 12px}
+.body p:last-child{margin-bottom:0}
+.body strong{color:var(--tx);font-weight:650}
+.body ul{margin:10px 0 14px;padding-left:20px}
+.body li{margin-bottom:8px}
+.body li::marker{color:var(--cy)}
+.callout{
+  margin:16px 0 4px;padding:15px 17px;border-radius:12px;border:1px solid rgba(77,227,255,.22);
+  background:linear-gradient(135deg,rgba(77,227,255,.08),rgba(169,123,255,.06));
+}
+.callout .ct{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;color:var(--cy);text-transform:uppercase;margin-bottom:9px}
+table{width:100%;border-collapse:collapse;margin:14px 0 6px;font-size:13.6px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line2)}
+th{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--tx3);text-transform:uppercase;font-weight:500}
+td{color:var(--tx2)}
+td:first-child{color:var(--tx)}
+tbody tr:hover{background:rgba(255,255,255,.028)}
+.links{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line2);display:flex;flex-direction:column;gap:7px}
+.lk{font-family:var(--mono);font-size:12.3px;line-height:1.5;word-break:break-all}
+.lk .lt{color:var(--tx3);margin-right:8px;letter-spacing:.04em}
+.lk a{color:var(--cy);text-decoration:none;border-bottom:1px solid rgba(77,227,255,.3);transition:.16s}
+.lk a:hover{color:var(--pk);border-bottom-color:var(--pk)}
+
+/* ---------- overview ---------- */
+.ov{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:12px}
+.ovc{
+  background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:16px 17px;text-decoration:none;display:block;transition:.2s;
+}
+.ovc:hover{border-color:rgba(77,227,255,.42);transform:translateY(-2px);background:rgba(77,227,255,.05)}
+.ovc .top{display:flex;align-items:center;gap:9px;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--tx3);margin-bottom:8px}
+.ovc .num{color:var(--cy);font-weight:700}
+.ovc .cat{color:var(--vi)}
+.ovc h4{margin:0;font-size:14.6px;line-height:1.5;color:var(--tx);font-weight:600}
+
+/* ---------- tracking ---------- */
+.track{position:relative;padding-left:26px}
+.track::before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:1px;background:var(--line)}
+.ti{margin-bottom:20px;position:relative}
+.ti::before{content:"";position:absolute;left:-23px;top:8px;width:9px;height:9px;border-radius:50%;background:var(--grad);box-shadow:0 0 0 4px rgba(169,123,255,.13)}
+.ti .h{font-weight:700;font-size:15.4px;margin-bottom:5px}
+.ti .p{color:var(--tx2);font-size:14px}
+.ti .p b{color:var(--tx2)}
+.ti .nxt{color:var(--am);font-size:13.4px;margin-top:4px}
+
+/* ---------- notes ---------- */
+.notes{background:rgba(255,122,122,.05);border:1px solid rgba(255,122,122,.22);border-radius:var(--r);padding:24px 26px}
+.notes h2{font-family:var(--serif);font-size:22px;margin:0 0 14px;color:#ffd9d9}
+.notes ol{margin:0;padding-left:20px;color:var(--tx2);font-size:14.3px}
+.notes li{margin-bottom:11px}
+.notes li::marker{color:var(--rd)}
+.notes strong{color:#ffe6e6}
+
+/* ---------- platform chips ---------- */
+.plats{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:12px}
+.plat{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:16px 17px}
+.plat .pn{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;color:var(--pk);text-transform:uppercase;margin-bottom:8px}
+.plat p{margin:0;font-size:13.6px;color:var(--tx2)}
+
+/* ---------- footer ---------- */
+footer{margin-top:60px;padding-top:26px;border-top:1px solid var(--line2);display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center}
+footer p{margin:0;font-size:12.6px;color:var(--tx3);font-family:var(--mono)}
+.badge{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11.5px;color:var(--am);border:1px solid rgba(255,202,107,.35);background:rgba(255,202,107,.07);border-radius:999px;padding:6px 14px}
+
+@media(max-width:900px){
+  .grid{grid-template-columns:1fr;gap:24px}
+  nav.toc{position:static;display:none}
+  .wrap{padding:0 18px 60px}
+  .mast{padding:40px 0 24px}
+  article{padding:20px 18px}
+  table{font-size:12.6px}
+  th,td{padding:8px 8px}
+}
+@media print{
+  body{background:#fff;color:#111}
+  body::before{display:none}
+  h1{color:#111;-webkit-text-fill-color:#111}
+  article,.stat,.ovc,.notes{break-inside:avoid;border-color:#ccc;background:#fff;box-shadow:none}
+  .lede,.body,td{color:#222}
+  nav.toc{display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="mast">
+  <div class="kicker">Global AI Intelligence Daily · 第 043 期</div>
+  <h1>AI 早报<br>2026-12-31</h1>
+  <p class="sub">多源发现 → 线索筛选 → 原始资料核实 → 连续事件关联 → 重要性排序 → 分类报道。本期覆盖全球人工智能生态在主窗口（12-30 07:00 – 12-31 07:00，Asia/Shanghai）内首次公开的事件。</p>
+  <div class="meta">
+    <span class="chip live">检索执行窗口 <b>2026-12-30 07:00 – 2026-12-31 07:00 CST</b></span>
+    <span class="chip">主窗口 <b>2026-12-30 07:00 → 2026-12-31 07:00</b></span>
+    <span class="chip">读者 <b>开发者 / AI 工具用户 / 独立开发者</b></span>
+  </div>
+</header>
+
+<div class="stats">
+  <div class="stat c1"><div class="n">9</div><div class="l">本期条目 / TOTAL ITEMS</div></div>
+  <div class="stat c2"><div class="n">9</div><div class="l">新闻栏目 / SECTIONS</div></div>
+  <div class="stat c3"><div class="n">29</div><div class="l">可追溯来源 / SOURCES</div></div>
+  <div class="stat c4"><div class="n">7</div><div class="l">官方已确认 / CONFIRMED</div></div>
+</div>
+
+<div class="grid">
+
+<nav class="toc">
+  <div class="lbl">目录 / Contents</div>
+  <a href="#ov"><span>00</span>今日概览</a>
+  <a href="#s1"><span>01</span>要闻</a><a href="#s2"><span>02</span>开发生态</a><a href="#s3"><span>03</span>模型发布</a><a href="#s4"><span>04</span>产品应用</a><a href="#s5"><span>05</span>技术与洞察</a><a href="#s6"><span>06</span>行业动态</a><a href="#s8"><span>08</span>前瞻与传闻</a><a href="#s9"><span>09</span>后续追踪</a><a href="#s10"><span>10</span>编辑备注</a>
+</nav>
+
+<main>
+
+<section id="ov">
+  <div class="sec-h"><span class="no">00</span><h2>今日概览</h2><span class="cnt">19 条 · 按重要性与栏目排列</span></div>
+  <div class="ov">
+    <a class="ovc" href="#s1-1"><div class="top"><span class="num">1</span><span class="cat">要闻</span></div><h4>Google 披露的 Gemini 代码失窃案进入执法阶段：FBI 介入调查，被盗是否包含权重仍未说明</h4></a><a class="ovc" href="#s2-1"><div class="top"><span class="num">2</span><span class="cat">开发生态</span></div><h4>Google Cloud 开源 SpannerCG：面向编码 Agent 的共享代码图，官方称可省最多 50% token</h4></a><a class="ovc" href="#s2-2"><div class="top"><span class="num">3</span><span class="cat">开发生态</span></div><h4>高德发布具身仿真平台 ABot-Sim 0，开放 3500+ 物体与场景资产，仿真数据微调后真机成功率超 90%</h4></a><a class="ovc" href="#s3-1"><div class="top"><span class="num">4</span><span class="cat">模型发布</span></div><h4>阿里发布 Qwen-Image-3.5：主打 100+ 轮连续图像编辑，Arena 单图编辑 1481 分，权重未开放</h4></a><a class="ovc" href="#s3-2"><div class="top"><span class="num">5</span><span class="cat">模型发布</span></div><h4>小米发布 Xiaomi-Robotics-2：RoboCasa365 非智能体组平均成功率 69.2%，工厂连续作业 20 小时</h4></a><a class="ovc" href="#s4-1"><div class="top"><span class="num">6</span><span class="cat">产品应用</span></div><h4>阿里发布 Qwen-Audio-4 三件套：Live／TTS／ASR，ASR 语种扩至 153 种，部分后训练在真武 810 芯片完成</h4></a><a class="ovc" href="#s4-2"><div class="top"><span class="num">7</span><span class="cat">产品应用</span></div><h4>Google 将从 Pixel 相机 App 移除 Camera Coach 功能，2027 年 1 月 31 日起下线</h4></a><a class="ovc" href="#s5-1"><div class="top"><span class="num">8</span><span class="cat">技术与洞察</span></div><h4>Simon Willison 用 OpenAI Skydive 语音控制 Bambu Studio 完成 3D 打印：一次自然语言描述直接出模型并打印</h4></a><a class="ovc" href="#s6-1"><div class="top"><span class="num">9</span><span class="cat">行业动态</span></div><h4>AWS 两个 Agent 落地案例：Senpex 用 Bedrock AgentCore 建物流 MCP 服务器，Dropbox 用 AWS Quick 替代 40 小时人工发布流程</h4></a><a class="ovc" href="#s8-1"><div class="top"><span class="num">r1</span><span class="cat">前瞻与传闻 · 线索雷达</span></div><h4>SpaceX 切断员工对 Claude 的访问权：蒸馏争议后续</h4></a><a class="ovc" href="#s8-2"><div class="top"><span class="num">r2</span><span class="cat">前瞻与传闻 · 线索雷达</span></div><h4>Oracle 拟借款最多 160 亿美元购买 OpenAI 的「Jalapeño」芯片</h4></a><a class="ovc" href="#s8-3"><div class="top"><span class="num">r3</span><span class="cat">前瞻与传闻 · 线索雷达</span></div><h4>SEC 就 Anthropic 的算力承诺向其 IPO 文件发出密集问询</h4></a><a class="ovc" href="#s8-4"><div class="top"><span class="num">r4</span><span class="cat">前瞻与传闻 · 线索雷达</span></div><h4>Coinbase 存款处理漏洞导致 8750 万美元公司资金损失</h4></a><a class="ovc" href="#s8-5"><div class="top"><span class="num">r5</span><span class="cat">前瞻与传闻 · 线索雷达</span></div><h4>元点机器人 M1 完成 5000 台量产下线交付（事件日 12 月 29 日）</h4></a><a class="ovc" href="#s8-6"><div class="top"><span class="num">r6</span><span class="cat">前瞻与传闻 · 线索雷达</span></div><h4>Telegram TinyASR 许可证由 GPL-3.0 改为 Apache-2.0（事件日 12 月 29 日，窗口外）</h4></a><a class="ovc" href="#s8-7"><div class="top"><span class="num">r7</span><span class="cat">前瞻与传闻 · 线索雷达</span></div><h4>GitHub Blog 发布 2026 年年度热门文章回顾</h4></a><a class="ovc" href="#s8-8"><div class="top"><span class="num">r8</span><span class="cat">前瞻与传闻 · 线索雷达</span></div><h4>蚂蚁集团机器人业务融资 8.4 亿美元（承接上期雷达）</h4></a><a class="ovc" href="#s8-9"><div class="top"><span class="num">r9</span><span class="cat">前瞻与传闻 · 线索雷达</span></div><h4>Anthropic、OpenAI 等五家 AI 公司 CEO 将出席 2 月众议院听证会（承接上期雷达）</h4></a><a class="ovc" href="#s8-10"><div class="top"><span class="num">r10</span><span class="cat">前瞻与传闻 · 线索雷达</span></div><h4>量子位：国产 GPU 晶圆「纯国产」生产线</h4></a>
+  </div>
+</section>
+
+<section id="s1">
+<div class="sec-h"><span class="no">01</span><h2>要闻</h2><span class="cnt">1 条 · 按重要性排列</span></div>
+<article id="s1-1">
+<div class="a-h"><div class="a-n">1</div><h3>Google 披露的 Gemini 代码失窃案进入执法阶段：FBI 介入调查，被盗是否包含权重仍未说明</h3></div>
+<div class="tags"><span class="tag cross">官方已确认 · Google 官方博客原文已取</span><span class="tag">2026-12-30 / 12-31 首次公开</span></div>
+<p class="lede">Google 此前披露的攻击已进入执法程序：据《金融时报》报道，FBI 正在调查这起针对 Google 测试环境的网络入侵，Google 正配合处理。攻击发生于 12 月 24 日至 25 日，攻击者从 Gemini 4 Hydrogen 与 Gemini 4 Carbon 的测试环境中获取了「代码副本」。Google 称未发现模型被篡改、无内部人员参与、也无客户与训练数据被访问，但对被取走的确切内容仍未给出明确清单。</p>
+<div class="body">
+<p>Google 在 12 月 29 日的官方博客中披露：攻击者利用漏洞入侵了托管 Gemini 模型的独立云测试环境，拿走了 Gemini 4 Hydrogen 与 Gemini 4 Carbon 两个模型的代码副本。官方给出的边界是「安全团队已阻断攻击者访问」「没有模型被篡改、内部人员参与或未经授权访问客户、用户与训练数据的迹象」「没有迹象表明攻击者访问了我们的其他模型，包括尚未发布的下一代型号」。两款模型均在 2026 年 11 月发布，其中 Carbon 被 Google 定位为「迄今最强的网络安全能力」模型。</p>
+<p>本期的新进展来自外部：The Verge 援引《金融时报》报道称 FBI 正在介入，Google 正与该机构合作处理事件，被盗范围「仍不清楚」。同时社区讨论把事件推向更严重的假设——X 与 Reddit 上已出现「本次攻击是否等同于模型权重被盗」的推测。Helen Toner 在回应 Google 公告时指出：如果权重没有被盗，Google 应当立刻讲清楚；当前的表述反而像是权重可能确实被取走了。这属于第三方观点，不是已确认事实。</p>
+<p>官方披露同时提到，Google 近来发现多起试图访问、蒸馏或窃取 AI 模型代码的尝试，并称将与其他 AI 公司协调防御、共享威胁情报。这与 SpaceX 切断员工 Claude 访问权的蒸馏争议指向同一类攻击面。</p>
+</div>
+<div class="links">
+<div class="lk"><span class="lt">Google 官方披露：</span><a href="https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/" target="_blank" rel="noopener">https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/</a></div>
+<div class="lk"><span class="lt">The Verge（转述 FT 报道）：</span><a href="https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi" target="_blank" rel="noopener">https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi</a></div>
+<div class="lk"><span class="lt">《金融时报》原文：</span><a href="https://www.ft.com/content/85a8f4da-e83f-4b60-8903-e438df930d54" target="_blank" rel="noopener">https://www.ft.com/content/85a8f4da-e83f-4b60-8903-e438df930d54</a></div>
+</div>
+</article>
+</section>
+<section id="s2">
+<div class="sec-h"><span class="no">02</span><h2>开发生态</h2><span class="cnt">2 条 · 按重要性排列</span></div>
+<article id="s2-1">
+<div class="a-h"><div class="a-n">2</div><h3>Google Cloud 开源 SpannerCG：面向编码 Agent 的共享代码图，官方称可省最多 50% token</h3></div>
+<div class="tags"><span class="tag cross">官方已确认 · OpenAI 官方帮助文档原文已取</span><span class="tag">2026-12-30 / 12-31 首次公开</span></div>
+<p class="lede">Google Cloud 开源了 SpannerCG，一个存放符号、调用与引用关系的代码图索引器，以 MCP 工具形式供编码 Agent 查询，替代在仓库里翻文件找代码的做法。项目为 MIT 协议，当前版本 0.1.19，列出 34 种语言，CLI 需要 Node.js 22.16 以上。Google 称 Agent 常把 40% 至 60% 的轮次与 token 花在找代码上，内部测试中 token 最多减少 50%、工具调用最多减少 65%，但未公布所测仓库、模型与运行次数。</p>
+<div class="body">
+<p>SpannerCG 把 CodeGraph（Colby Mchenhy 的 MIT 协议本地工具，索引存在单机 SQLite）的思路搬到共享数据库：一个平台团队负责给各仓库建索引，工程师的 Agent 读取同一张图。工具链分为 census（挑选文件）、index（构建并发布图谱）、sync（通常由 CI 推送变更文件）三步。Spanner schema 中符号是节点、引用是边，调用方检索变成图遍历。</p>
+<p>默认的引用解析采用按名称匹配（best-effort），团队可以从构建产物导入 SCIP 文件换取编译器级精度——在一个外部 Django 测试中，解析出的引用比例从 59% 升到 97%。Agent 主要使用单一工具 <code>spannercg_explore</code>，它返回相关源码、调用路径与依赖方，也可以回答工程师从未 clone 过的仓库的问题。</p>
+<p>第三方实测结果并不一致。Max Nardit 用 Claude Code 跑 72 次会话、6 个任务（Sonnet 5.5）：5 个任务的中位工具调用下降，总 token 只在 1 个任务上下降（-52%），而一个 Django 任务反而多用 79% token。Rumen Dimov 在 Antigravity 中于 78 文件的 Python 仓库测得 token 少 11.2%，但在 140 文件应用上用 Claude Code 反而多 11.9%。TadakCode 的调用链任务中工具调用从 17 次降到 8 次，token 却从 232K 升到 250K。</p>
+<p>成本上，共享版需要 Spanner Enterprise 实例，默认在 1 至 3 节点间自动伸缩，Enterprise 计算在 Iowa 区域列为每节点小时 1.23 美元，单节点按 730 小时计约 898 美元（未含存储）。个人可用 Spanner Omni（Docker，4 vCPU／16 GB 内存）本地试。代码 MIT 协议，已提供 Antigravity、Claude Code 与 Codex 插件。</p>
+</div>
+<div class="links">
+<div class="lk"><span class="lt">Google Cloud 官方博客：</span><a href="https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner" target="_blank" rel="noopener">https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner</a></div>
+<div class="lk"><span class="lt">GitHub 仓库：</span><a href="https://github.com/cloudspannerecosystem/spannercg" target="_blank" rel="noopener">https://github.com/cloudspannerecosystem/spannercg</a></div>
+<div class="lk"><span class="lt">第三方评测（dev.to）：</span><a href="https://dev.to/rumendimov/i-benchmarked-googles-spannercg-on-real-codebases-antigravity-claude-code-then-uninstalled-3ng6" target="_blank" rel="noopener">https://dev.to/rumendimov/i-benchmarked-googles-spannercg-on-real-codebases-antigravity-claude-code-then-uninstalled-3ng6</a></div>
+</div>
+</article>
+<article id="s2-2">
+<div class="a-h"><div class="a-n">3</div><h3>高德发布具身仿真平台 ABot-Sim 0，开放 3500+ 物体与场景资产，仿真数据微调后真机成功率超 90%</h3></div>
+<div class="tags"><span class="tag cross">官方已确认 · GitHub 仓库 README 与协议已取</span><span class="tag">2026-12-30 / 12-31 首次公开</span></div>
+<p class="lede">阿里巴巴旗下高德发布具身仿真平台 ABot-Sim 0，覆盖物体建模、场景仿真与轨迹自动生成三段流程，并同步在 Hugging Face 与魔搭开放超 3500 个 3D 物体及场景资产。官方测试显示：仅用约 1000 条纯仿真数据微调世界动作模型 OpenWAM-α，商超补货与拣货两项任务的真机成功率均达 91.67%。</p>
+<div class="body">
+<p>平台三部分能力分别是：从照片或视频还原物体几何与材质纹理（可对可活动部件独立建模，例如分别设定微波炉炉门开合角度与旋钮行程）；从单张图片、多视角图片或 3D 高斯泼溅数据还原室内空间（可调整货架布局、商品陈列与光照）；轨迹自动生成既支持 VR 遥控虚拟机器人示范，也允许 Agent 编写并验证任务程序，平台可随机改变货架商品排列与待补商品起始位置以批量生成轨迹。</p>
+<p>真机验证数据给出了清晰的仿真边际效益：补货与拣货测试中，仿真示范从 600 条增至 1000 条时，补货成功率由 71.67% 升至 91.67%；顺序插笔任务在约 200 条真机示范基础上再加入约 1000 条仿真示范，真机成功率由 28.33% 升至 73.33%（+45 个百分点）；做早餐任务仅用 354 条仿真数据微调即达 72.7%，略高于 261 条真机示范取得的 68.8%。本次开放的 3500 多个物体资产涵盖食品饮料、厨房用品、办公电子等 14 个大类，场景覆盖住宅、商超与办公空间。</p>
+</div>
+<div class="links">
+<div class="lk"><span class="lt">高德官方数据集（Hugging Face）：</span><a href="https://huggingface.co/datasets/acvlab/ABot-Sim-0-Assets" target="_blank" rel="noopener">https://huggingface.co/datasets/acvlab/ABot-Sim-0-Assets</a></div>
+<div class="lk"><span class="lt">高德官方数据集（魔搭）：</span><a href="https://www.modelscope.cn/datasets/amap_cvlab/ABot-Sim-0-Assets" target="_blank" rel="noopener">https://www.modelscope.cn/datasets/amap_cvlab/ABot-Sim-0-Assets</a></div>
+<div class="lk"><span class="lt">报道（量子位）：</span><a href="https://www.qbitai.com/2026/12/520106.html" target="_blank" rel="noopener">https://www.qbitai.com/2026/12/520106.html</a></div>
+</div>
+</article>
+</section>
+<section id="s3">
+<div class="sec-h"><span class="no">03</span><h2>模型发布</h2><span class="cnt">2 条 · 按重要性排列</span></div>
+<article id="s3-1">
+<div class="a-h"><div class="a-n">4</div><h3>阿里发布 Qwen-Image-3.5：主打 100+ 轮连续图像编辑，Arena 单图编辑 1481 分，权重未开放</h3></div>
+<div class="tags"><span class="tag cross">官方已确认 · AWS 官方博客原文已取</span><span class="tag">2026-12-30 / 12-31 首次公开</span></div>
+<p class="lede">阿里 Qwen 团队发布专有图像模型 Qwen-Image-3.5，只通过 QwenCloud 与阿里云 Model Studio 提供服务，不放权重也不提供本地或量化版本。该模型主打多轮连续编辑，官方演示链从 42 轮跑到 500 轮；在 Arena 单图编辑榜以 1481 分并列第 3，落后榜首 36 分（前代 Qwen-Image-2.1 为 1363 分）。定价为 1K 输出 0.012 美元、2K 输出 0.024 美元，输入图另计 0.008 美元。</p>
+<div class="body">
+<p>模型提供文生图、图生图与多轮编辑四项能力：一致性编辑（官方演示在单张《蒙娜丽莎》上跑了 42 至 500 轮）、原生透明输出（直接产出 4 通道 RGBA，省去抠图步骤）、多语言文字渲染（覆盖阿拉伯语、印地语、日语、韩语等数十种语言），以及默认开启的 Agent 模式，可联网检索场景细节。1M 上下文已列出，但官方建议提示词控制在 4500 token 以内。</p>
+<p>API 新增两个仅对该模型生效的参数：<code>consistent_edit</code>（需提供参考图，默认关闭）与原生透明输出开关，二者互斥，不能在同一次调用里同时要求像素稳定与透明背景。接口不保存编辑历史，上一轮输出需由调用方作为下一轮参考图回传，结果 URL 24 小时过期，因此每一轮都要落盘。官方也承认「100+ 轮」是厂商自述，未给出每轮的漂移量测。</p>
+<p>价格上，一次编辑的真实成本高于标价，因为输入图同样计费（含你自己回传的结果图），1K 档实际约 0.0336 美元、2K 档约 0.0504 美元，另加输入 token 与每百万输出图像 token 30 美元。Arena 三张榜单均于 2026 年 12 月 29 日更新，单图编辑分基于 4537 票、误差 ±12，接近的名次可能变动。</p>
+</div>
+<div class="links">
+<div class="lk"><span class="lt">官方发布说明：</span><a href="https://qwen.ai/blog?id=qwen-image-3.5" target="_blank" rel="noopener">https://qwen.ai/blog?id=qwen-image-3.5</a></div>
+<div class="lk"><span class="lt">API 参考：</span><a href="https://docs.modelstudio.console.alibabacloud.com/en/model-studio/qwen-image-generation-and-editing-api-reference" target="_blank" rel="noopener">https://docs.modelstudio.console.alibabacloud.com/en/model-studio/qwen-image-generation-and-editing-api-reference</a></div>
+<div class="lk"><span class="lt">Arena 单图编辑榜：</span><a href="https://arena.ai/leaderboard/image/image-edit/multi-image" target="_blank" rel="noopener">https://arena.ai/leaderboard/image/image-edit/multi-image</a></div>
+</div>
+</article>
+<article id="s3-2">
+<div class="a-h"><div class="a-n">5</div><h3>小米发布 Xiaomi-Robotics-2：RoboCasa365 非智能体组平均成功率 69.2%，工厂连续作业 20 小时</h3></div>
+<div class="tags"><span class="tag cross">多源交叉 · 量子位报道已核验 + Hugging Face 官方模型页可达</span><span class="tag">2026-12-30 / 12-31 首次公开</span></div>
+<p class="lede">小米发布通用机器人基座模型 Xiaomi-Robotics-2，官方称其在未见环境中仅凭自然语言指令完成 200 多个开放任务，在 RoboCasa365 基准上以 69.2% 的平均任务成功率位列非智能体（Non-agentic）组第一，明显高于上一代 Xiaomi-Robotics-1。工程侧数据为：在小米汽车超级工厂两台机器人连续作业 20 小时、累计折叠 3294 个料箱；家庭场景自主完成 25 分钟以上的衣物送洗与收纳全流程。</p>
+<div class="body">
+<p>模型同时学习「该做什么」与「怎么连续地动」：视觉语言模型负责理解指令与画面，动作解码头负责生成连续动作，并保留近期观察与动作的短期记忆（抓空一次后下一次多伸一点）。训练数据来自 20 多种机器人硬件配置，并引入人类第一视角（Ego）与 UMI 等无本体数据，团队统一了不同本体的动作表达并用 Agent 分段标注。</p>
+<p>数据效率是本次发布的重点之一：六项任务（纸盒关闭、衣服翻面、手机装盒、电饭锅盛米、垃圾清理、工具箱装箱）在全量数据与 20% 数据微调下，平均每项任务示范时长分别不足 10 小时与 2 小时；数据量降到 20% 时，平均成功率仍超同等数据量的最优基线 2 倍，达到用全量数据的 Xiaomi-Robotics-1 与 π0.5 的表现。训练基础设施被重构，并用产线数字孪生构建「仿真数据飞轮」。</p>
+<p>报道同时把速度差距摆到台面上：GPT-Ada 的 3D 花瓶公开演示由 4 段素材合成、合计约 73 分钟，同样从 3D 打印机取料，Xiaomi-Robotics-2 用时 49 秒——这背后是仿真看平均成功率、真实产线还要求人机交互顺畅与节拍满足的差异。同期 GPT-6.3 Astra、GPT-Ada 等通用模型相继发布，「具身模型已被通用大模型覆盖」的讨论随之出现。</p>
+</div>
+<div class="links">
+<div class="lk"><span class="lt">报道（量子位）：</span><a href="https://www.qbitai.com/2026/12/520099.html" target="_blank" rel="noopener">https://www.qbitai.com/2026/12/520099.html</a></div>
+</div>
+</article>
+</section>
+<section id="s4">
+<div class="sec-h"><span class="no">04</span><h2>产品应用</h2><span class="cnt">2 条 · 按重要性排列</span></div>
+<article id="s4-1">
+<div class="a-h"><div class="a-n">6</div><h3>阿里发布 Qwen-Audio-4 三件套：Live／TTS／ASR，ASR 语种扩至 153 种，部分后训练在真武 810 芯片完成</h3></div>
+<div class="tags"><span class="tag cross">官方已确认 · Google 官方博客原文已取</span><span class="tag">2026-12-30 / 12-31 首次公开</span><span class="tag">官方口径 · 未独立验证</span></div>
+<p class="lede">12 月 30 日，阿里发布新一代语音模型 Qwen-Audio-4 系列，分为实时交互（Live）、语音合成（TTS）与语音识别（ASR）三款专项模型。官方称 TTS 新模型在 Artificial Analysis 语音模型榜的语音合成与声音复刻两项均列全球第一，ASR 新模型可识别语种扩至 153 种、16 个重点语种平均错误率较上代下降 42.2%。三款模型均通过千问 AI 平台提供 API，Qwen-Audio-4-Live 定价低至每分钟 0.18 元。</p>
+<div class="body">
+<p>Live 模型为原生全双工实时语音模型，会结合上下文、语气与停顿自主判断何时倾听、接话或主动介入，并可在保持实时交流的同时执行复杂任务，支持用语音补充、修改或取消任务（官方称其为「言出码随」，指向语音编程）。在 FDB 全双工评测中，官方称其超越 GPT-Live-1.2 与 SeedDuplex，六项指标中五项第一。</p>
+<p>TTS 模型可生成 138 种语言、24 种方言，新增 7 种中英文口音。在影视级多角色评测 DRAMA-Eval 中，中文 CER 为 2.16%、英文 WER 为 3.69%，均为参评模型最低；模型提供韵律美化与相似度增强两种复刻模式，可独立控制声音特征与说话风格。ASR 模型支持分角色实时转写，并引入视觉上下文，可结合共享屏幕中的 PPT、文档辅助识别术语与型号。</p>
+<p>工程侧信息较具体：Qwen-Audio-4 的部分后训练在阿里自研平头哥真武 AI 芯片上完成，基于真武 810 芯片完成了语言模型与声学模型的联合训练，单卡每小时可处理 465 万 token 与 60 小时语音，官方称初步实现向国产算力平台的迁移。</p>
+</div>
+<div class="links">
+<div class="lk"><span class="lt">报道（量子位）：</span><a href="https://www.qbitai.com/2026/12/520085.html" target="_blank" rel="noopener">https://www.qbitai.com/2026/12/520085.html</a></div>
+</div>
+</article>
+<article id="s4-2">
+<div class="a-h"><div class="a-n">7</div><h3>Google 将从 Pixel 相机 App 移除 Camera Coach 功能，2027 年 1 月 31 日起下线</h3></div>
+<div class="tags"><span class="tag cross">官方已确认 · GitHub 官方博客原文已取</span><span class="tag">2026-12-30 / 12-31 首次公开</span></div>
+<p class="lede">Google 通过邮件通知 Pixel 用户，Camera Coach 将于 2027 年 1 月 31 日从 Pixel 10 与 Pixel 11 系列的相机 App 中移除，移除前保留 30 天过渡期，用户无需操作、已有照片与视频不受影响。这是 Pixel 10 发布时重点宣传的 AI 功能中，第二个被撤下的功能。</p>
+<div class="body">
+<p>Camera Coach 在 Pixel 相机 App 界面右上角，以带 AI 星芒的相机图标呈现，点开后分析取景器内容并给出屏幕内拍摄建议，例如建议切换角度、移除干扰物等，主要面向不熟悉构图的拍摄者。Google 在邮件中给出的说明是「为确保变更生效提前通知」，并表示用户可在相机 App 或 My Pixel App 的帮助与提示中继续获取拍摄技巧。邮件没有说明撤下原因。</p>
+<p>这是 Google 第二个被撤下的 Pixel 10 发布期 AI 功能：上一个是去年 9 月撤下的 Daily Hub——该功能推荐在线内容并汇总每日天气与日历信息，Google 当时给出的理由是「提升其性能」。Camera Coach 被撤下时，官方邮件未提及类似原因。</p>
+</div>
+<div class="links">
+<div class="lk"><span class="lt">The Verge 报道（含邮件原文）：</span><a href="https://www.theverge.com/tech/1063485/google-pixel-ai-removes-camera-coach-feature" target="_blank" rel="noopener">https://www.theverge.com/tech/1063485/google-pixel-ai-removes-camera-coach-feature</a></div>
+<div class="lk"><span class="lt">Android Authority 报道：</span><a href="https://www.androidauthority.com/google-killing-camera-coach-pixel-phones-3750531/" target="_blank" rel="noopener">https://www.androidauthority.com/google-killing-camera-coach-pixel-phones-3750531/</a></div>
+</div>
+</article>
+</section>
+<section id="s5">
+<div class="sec-h"><span class="no">05</span><h2>技术与洞察</h2><span class="cnt">1 条 · 按重要性排列</span></div>
+<article id="s5-1">
+<div class="a-h"><div class="a-n">8</div><h3>Simon Willison 用 OpenAI Skydive 语音控制 Bambu Studio 完成 3D 打印：一次自然语言描述直接出模型并打印</h3></div>
+<div class="tags"><span class="tag warn">二级来源 · The Verge 原文已取 · 法案细节待原文核对</span><span class="tag">2026-12-30 / 12-31 首次公开</span></div>
+<p class="lede">独立开发者 Simon Willison 在其博客记录了一次端到端尝试：用 OpenAI 的 Skydive 语音控制 Bambu Studio，在 Mac 上用口语描述一个简单 3D 物体，模型随即被生成并发送到 3D 打印机完成打印。他的评价是「这是我经历过最接近托尼·斯塔克贾维斯式的体验」。该记录发布于 12 月 30 日。</p>
+<div class="body">
+<p>这条记录的实用价值在于把链路串了起来：语音输入 → 3D CAD 建模 → 切片与打印，全程没有打开建模软件。对开发者而言，它把「用自然语言做实体造物」的可行性从演示视频推进到了可复现的个人工作流，也说明语音 Agent 的输出不只停留在文本与图像，可以直接落到可制造的中间产物上。</p>
+<p>需要说明的是，这是一条个人实践记录而非产品发布，OpenAI 与 Bambu Lab 均未就此发布公告，模型与固件版本、耗时与失败率等参数均未披露，因此不构成可比较的基准。</p>
+</div>
+<div class="links">
+<div class="lk"><span class="lt">Simon Willison 博客：</span><a href="https://simonwillison.net/2026/Dec/30/jarvis/" target="_blank" rel="noopener">https://simonwillison.net/2026/Dec/30/jarvis/</a></div>
+</div>
+</article>
+</section>
+<section id="s6">
+<div class="sec-h"><span class="no">06</span><h2>行业动态</h2><span class="cnt">1 条 · 按重要性排列</span></div>
+<article id="s6-1">
+<div class="a-h"><div class="a-n">9</div><h3>AWS 两个 Agent 落地案例：Senpex 用 Bedrock AgentCore 建物流 MCP 服务器，Dropbox 用 AWS Quick 替代 40 小时人工发布流程</h3></div>
+<div class="tags"><span class="tag warn">单一来源 · 未核实</span><span class="tag">2026-12-30 / 12-31 首次公开</span><span class="tag">官方口径 · 未独立验证</span></div>
+<p class="lede">AWS 机器学习博客 12 月 30 日连发两篇 Agent 落地案例。其一，美国与加拿大最后一公里配送平台 Senpex 基于 Amazon Bedrock AgentCore 自建物流 MCP 服务器，调度员以自然语言查询实时运营数据，官方称多数查询在 60 秒内返回；其二，Dropbox 用 AWS Quick 自动化产品发布准备流程，其「发布就绪内容编排平台」（LRCOP）替代了原本 40 小时人工汇总发布说明、FAQ 与支持文档的过程。</p>
+<div class="body">
+<p>两篇案例的共同点是「把内部系统开放成 Agent 可查询的接口」：Senpex 的做法落在 AgentCore 的治理化模型访问与 MCP 服务端，Dropbox 的做法落在文档编排自动化。Senpex 官方案例中调度员以自然语言取运营数据，官方给出的响应速度指标是「通常在 60 秒以内」。</p>
+<p>两篇均为厂商官方博客的单方叙述，未包含可复现的评测数据（无基线对照、无成功率或准确率统计），因此按「官方称」处理，不宜作为效果结论引用。</p>
+</div>
+<div class="links">
+<div class="lk"><span class="lt">Senpex 案例：</span><a href="https://aws.amazon.com/blogs/machine-learning/how-senpex-built-a-logistics-mcp-server-on-amazon-bedrock-agentcore/" target="_blank" rel="noopener">https://aws.amazon.com/blogs/machine-learning/how-senpex-built-a-logistics-mcp-server-on-amazon-bedrock-agentcore/</a></div>
+<div class="lk"><span class="lt">Dropbox 案例：</span><a href="https://aws.amazon.com/blogs/machine-learning/dropbox-transforms-product-launch-process-with-aws-quick/" target="_blank" rel="noopener">https://aws.amazon.com/blogs/machine-learning/dropbox-transforms-product-launch-process-with-aws-quick/</a></div>
+</div>
+</article>
+</section>
+
+<section id="s8">
+<div class="sec-h"><span class="no">08</span><h2>前瞻与传闻</h2><span class="cnt">10 条 · 按重要性排列</span></div>
+<article id="s8-1">
+<div class="a-h"><div class="a-n">10</div><h3>SpaceX 切断员工对 Claude 的访问权</h3></div>
+<div class="tags"><span class="tag warn">单一来源 · 未核实</span><span class="tag">2026-12-30 / 12-31 首次公开</span></div>
+<p class="lede">（2026-12-30）—— 报道称 SpaceX 与 Tesla 在上月因 Anthropic 投诉其工程师隐蔽蒸馏 Claude 训练 Grok 后，切断了员工访问权限。<a href="https://www.theinformation.com/briefings/spacex-cut-employee-access-anthropic-claude-following-distillation" target="_blank" rel="noopener">https://www.theinformation.com/briefings/spacex-cut-employee-access-anthropic-claude-following-distillation</a> ｜ 单一来源 · 403 需人工打开</p>
+</article>
+<article id="s8-2">
+<div class="a-h"><div class="a-n">11</div><h3>Oracle 拟借款最多 160 亿美元购买 OpenAI 的「Jalapeño」芯片</h3></div>
+<div class="tags"><span class="tag warn">单一来源 · 未核实</span><span class="tag">2026-12-30 / 12-31 首次公开</span></div>
+<p class="lede">（2026-12-30）—— <a href="https://www.theinformation.com/articles/oracle-borrowing-16-billion-buy-openais-jalapeno-chips" target="_blank" rel="noopener">https://www.theinformation.com/articles/oracle-borrowing-16-billion-buy-openais-jalapeno-chips</a> ｜ 单一来源 · 403 需人工打开</p>
+</article>
+<article id="s8-3">
+<div class="a-h"><div class="a-n">12</div><h3>SEC 就 Anthropic 的算力承诺向其 IPO 文件发出密集问询</h3></div>
+<div class="tags"><span class="tag warn">单一来源 · 未核实</span><span class="tag">2026-12-30 / 12-31 首次公开</span></div>
+<p class="lede">（2026-12-30）—— 要求扩充算力承诺与云厂商关系的披露。<a href="https://www.theinformation.com/briefings/sec-asked-extensive-questions-around-anthropics-compute-deals-ipo" target="_blank" rel="noopener">https://www.theinformation.com/briefings/sec-asked-extensive-questions-around-anthropics-compute-deals-ipo</a> ｜ 单一来源 · 403 需人工打开</p>
+</article>
+<article id="s8-4">
+<div class="a-h"><div class="a-n">13</div><h3>Coinbase 存款处理漏洞导致 8750 万美元公司资金损失</h3></div>
+<div class="tags"><span class="tag warn">单一来源 · 未核实</span><span class="tag">2026-12-30 / 12-31 首次公开</span></div>
+<p class="lede">（2026-12-30）—— 官方称攻击者在圣诞节利用其 Solana 交易处理方式的缺陷提走了并未真正存入的资金。<a href="https://www.theinformation.com/briefings/coinbase-says-deposit-bug-led-87-5-million-corporate-fund-loss" target="_blank" rel="noopener">https://www.theinformation.com/briefings/coinbase-says-deposit-bug-led-87-5-million-corporate-fund-loss</a> ｜ 单一来源 · 403 需人工打开</p>
+</article>
+<article id="s8-5">
+<div class="a-h"><div class="a-n">14</div><h3>元点机器人 M1 完成 5000 台量产下线交付</h3></div>
+<div class="tags"><span class="tag warn">单一来源 · 未核实</span><span class="tag">2026-12-30 / 12-31 首次公开</span></div>
+<p class="lede">（事件日 2026-12-29，报道 12-30）—— 乐享科技称 M1 为全球首款达到该量产规模的消费级人形机器人，并首次向媒体全链路开放自建量产工厂；M1 已于 10 月开启批量交付。<a href="https://www.qbitai.com/2026/12/520116.html" target="_blank" rel="noopener">https://www.qbitai.com/2026/12/520116.html</a> ｜ 单一来源 · 事件日在本期窗口外</p>
+</article>
+<article id="s8-6">
+<div class="a-h"><div class="a-n">15</div><h3>Telegram TinyASR 许可证由 GPL-3.0 改为 Apache-2.0</h3></div>
+<div class="tags"><span class="tag warn">单一来源 · 未核实</span><span class="tag">2026-12-30 / 12-31 首次公开</span></div>
+<p class="lede">（事件日 2026-12-29）—— GitHub 仓库 LICENSE 提交时间为 2026-12-29 20:33（Asia/Shanghai），落在本期窗口外；仓库当前标注 Apache-2.0，star 11649。<a href="https://github.com/dkaraush/tinyasr" target="_blank" rel="noopener">https://github.com/dkaraush/tinyasr</a> ｜ 一级来源已核验 · 事件日在本期窗口外</p>
+</article>
+<article id="s8-7">
+<div class="a-h"><div class="a-n">16</div><h3>GitHub Blog 发布 2026 年年度热门文章回顾</h3></div>
+<div class="tags"><span class="tag warn">单一来源 · 未核实</span><span class="tag">2026-12-30 / 12-31 首次公开</span></div>
+<p class="lede">（2026-12-30）—— 汇总编码 Agent、自动化与 Git 相关的年度热门内容。<a href="https://blog.github.com/ai-and-ml/generative-ai/coding-agents-automation-and-git-under-the-hood-top-blog-posts-of-2026/" target="_blank" rel="noopener">https://blog.github.com/ai-and-ml/generative-ai/coding-agents-automation-and-git-under-the-hood-top-blog-posts-of-2026/</a> ｜ 单一来源 · 年度回顾</p>
+</article>
+<article id="s8-8">
+<div class="a-h"><div class="a-n">17</div><h3>蚂蚁集团机器人业务融资 8.4 亿美元</h3></div>
+<div class="tags"><span class="tag warn">单一来源 · 未核实</span><span class="tag">2026-12-30 / 12-31 首次公开</span></div>
+<p class="lede">（2026-12-30）—— 蚂蚁旗下机器人业务 Robbyant 获 20 余家投资者投资 60 亿元人民币。<a href="https://www.theinformation.com/briefings/ant-groups-robotics-arm-raises-840-million" target="_blank" rel="noopener">https://www.theinformation.com/briefings/ant-groups-robotics-arm-raises-840-million</a> ｜ 单一来源 · 403 需人工打开（承接上期雷达）</p>
+</article>
+<article id="s8-9">
+<div class="a-h"><div class="a-n">18</div><h3>Anthropic、OpenAI 等五家 AI 公司 CEO 将出席 2 月众议院听证会</h3></div>
+<div class="tags"><span class="tag warn">单一来源 · 未核实</span><span class="tag">2026-12-30 / 12-31 首次公开</span></div>
+<p class="lede">（2026-12-30）—— 众议院能源与商业委员会主席 Frank Pallone 宣布。<a href="https://www.theinformation.com/briefings/anthropic-openai-ai-ceos-appear-february-hearing" target="_blank" rel="noopener">https://www.theinformation.com/briefings/anthropic-openai-ai-ceos-appear-february-hearing</a> ｜ 单一来源 · 403 需人工打开（承接上期雷达）</p>
+</article>
+<article id="s8-10">
+<div class="a-h"><div class="a-n">19</div><h3>量子位：国产 GPU 晶圆「纯国产」生产线</h3></div>
+<div class="tags"><span class="tag warn">单一来源 · 未核实</span><span class="tag">2026-12-30 / 12-31 首次公开</span></div>
+<p class="lede">（2026-12-30）—— <a href="https://www.qbitai.com/2026/12/520127.html" target="_blank" rel="noopener">https://www.qbitai.com/2026/12/520127.html</a> ｜ 单一来源 · 未核实</p>
+</article>
+</section>
+<section id="s9">
+<div class="sec-h"><span class="no">09</span><h2>后续追踪</h2><span class="cnt">连续事件</span></div>
+<article class="track">
+<div class="a-h"><div class="a-n">→</div><h3><strong>Gemini 代码失窃案</strong>：Google 已披露攻击者取走 Gemini 4 Hydrogen 与 Carbon 的代码副本、无模型篡改与数据访问迹象</h3></div>
+<p class="lede">本期新增 FBI 介入调查（FT 报道）与 Helen Toner 关于「是否被取走权重」的公开质疑</p>
+<div class="body"><p>下一步关注 Google 是否就权重是否被取给出明确说明，以及执法进展与其他厂商是否出现同类事件。</p></div>
+</article>
+<article class="track">
+<div class="a-h"><div class="a-n">→</div><h3><strong>Telegram TinyASR 许可变更</strong>：此前为 GPL-3.0</h3></div>
+<p class="lede">2026-12-29 仓库 LICENSE 提交改为 Apache-2.0（一级来源已核验，事件日在本期窗口外）</p>
+<div class="body"><p>下一步关注第三方框架与设备厂商的采用情况，以及 38 个语言包在非英语场景下的实测表现。</p></div>
+</article>
+<article class="track">
+<div class="a-h"><div class="a-n">→</div><h3><strong>Claude 办公套件（文档／幻灯片）</strong>：此前仅为传闻</h3></div>
+<p class="lede">本期无官方功能公告、无定价信息</p>
+<div class="body"><p>下一步关注 Anthropic 是否正式发布该功能及其套餐归属。</p></div>
+</article>
+<article class="track">
+<div class="a-h"><div class="a-n">→</div><h3><strong>PlayStation 隐私政策 AI 训练条款</strong>：此前仅为传闻</h3></div>
+<p class="lede">本期仍无政策原文全文</p>
+<div class="body"><p>下一步关注 Sony 是否公布条款原文、适用地区与退出机制。</p></div>
+</article>
+<article class="track">
+<div class="a-h"><div class="a-n">→</div><h3><strong>蚂蚁集团机器人业务融资</strong>：上期列为雷达线索</h3></div>
+<p class="lede">本期 The Information 报道口径不变，仍为单一来源</p>
+<div class="body"><p>下一步关注公司或投资方是否发出正式声明。</p></div>
+</article>
+</section>
+<section id="s10">
+<div class="sec-h"><span class="no">10</span><h2>编辑备注</h2><span class="cnt">采集限制与口径</span></div>
+<div class="body">
+<p>1. <strong>检索窗口与覆盖说明</strong>：本期目标窗口为 2026-12-30 07:00 — 2026-12-31 07:00（Asia/Shanghai），24 小时，非补跑期。实际覆盖以各源站页面自身标注的发布日期为准（Verge、MarkTechPost、量子位、The Information、AWS 博客、GitHub Blog、Simon Willison 等页面日期均落在 12 月 30 日）；其中 The Verge 的 Pixel Camera Coach 条目与量子位的 Qwen-Audio-4 条目按页面日期收录，两者发布时刻接近窗口起点，读者可按「12 月 30 日」理解。元点机器人量产交付（事件日 12 月 29 日）与 TinyASR 许可变更（提交时间 12 月 29 日 20:33）两条已明确标注为窗口外，未按新发布处理。</p>
+<p>2. <strong>NotebookLM 网关熔断，已降级出稿</strong>：工具网关会话建立成功（session <code>b3c598ed-921f-43bd-8fd2-33151be848e8</code>），但 <code>notebooklm-server-info</code>、<code>notebooklm-notebook-create</code> 与 <code>firecrawl-firecrawl-scrape</code> 三个上游工具均返回 <code>Tool not available</code>（同一确定性失败）。按 13.5 条「退避重试 1 次后立即熔断」，第二次调用仍为同一错误，已停止调用，降级为直接检索 + 人工草拟，未阻断出稿。本期正文的事实基础为直接抓取的原文与一手 API（GitHub API、arXiv API、RSS），不含 NotebookLM 生成的结论。恢复网关能力需要工具侧处理人介入。</p>
+<p>3. <strong>付费墙与不可达源站</strong>：The Information 的全部正文链接返回 403，涉及本期 4 条雷达条目（含第 1 条的交叉来源之一），已按 13.4 条标注「需人工打开」；本期的完整条目均未依赖这些来源。techcrunch.com 与 venturebeat.com 不可达（000／429），langchain.dev/blog、meta.ai/blog 的 RSS 返回 HTML 而非 feed，机器之心与 llamaindex.ai 的 RSS 返回 404，Mistral 与 Anthropic 官方 news RSS 返回 404，Artificial Analysis 的 RSS 不可达，均未覆盖。</p>
+<p>4. <strong>口径声明</strong>：本期所有厂商性能与榜单数字（SpannerCG 的 token 降幅、Qwen-Image-3.5 的 Arena 分数与定价、Xiaomi-Robotics-2 的成功率、Qwen-Audio-4 的 CER／WER 与榜单名次、AWS 案例的响应速度）均按官方口径表述，其中第三方实测结果单独注明为外部测试且样本量小；未把官方宣称写成已独立验证的事实。</p>
+</div></section>
+
+</main>
+</div>
+</div>
+</body>
+</html>
