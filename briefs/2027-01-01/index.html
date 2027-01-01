@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 早报 · 2027-01-01 — 全球人工智能情报日报</title>
+<meta name="description" content="2027-01-01 AI 早报：SpaceX Super Intelligence 发布 Grok 5 beta：1.8T 参数环状 Transformer，官方对比表中 AA 智力指数 60，beta 期 API 半价、The Verge 年度调查：AI 数据中心已成美国电力系统新主导者，Meta 路易斯安那项目扩容至 500 亿美元、River 发布 River-1-Base：2.66T 参数开放权重模型，每 token 激活 52.8B、原生 1M 上下文，官方称 4 人 60 天完成预训练、自变量机器人 WALL-B 进入电力运维场景：与云深处科技战略合作，四足移动操作机器人 Quanxta Q1 已在现场测试 等 9 条已核实动态与线索雷达。">
+<style>
+:root{
+  --bg:#070a12; --bg2:#0b1020; --panel:rgba(255,255,255,.045); --panel2:rgba(255,255,255,.028);
+  --line:rgba(255,255,255,.10); --line2:rgba(255,255,255,.06);
+  --tx:#e8ecf6; --tx2:#a8b2c8; --tx3:#6f7b93;
+  --cy:#4de3ff; --vi:#a97bff; --pk:#ff77c8; --gr:#5df2a0; --am:#ffca6b; --rd:#ff7a7a;
+  --grad:linear-gradient(115deg,var(--cy),var(--vi) 48%,var(--pk));
+  --r:16px; --sh:0 18px 50px -24px rgba(0,0,0,.9);
+  --mono:"SFMono-Regular",ui-monospace,Menlo,Consolas,"Liberation Mono",monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",Roboto,Helvetica,Arial,sans-serif;
+  --serif:"Noto Serif SC","Songti SC",Georgia,"Times New Roman",serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+    radial-gradient(1100px 640px at 12% -8%,rgba(77,227,255,.16),transparent 60%),
+    radial-gradient(1000px 620px at 92% 4%,rgba(169,123,255,.15),transparent 62%),
+    radial-gradient(900px 600px at 50% 108%,rgba(255,119,200,.09),transparent 60%),
+    var(--bg);
+  color:var(--tx);font-family:var(--sans);line-height:1.72;
+  -webkit-font-smoothing:antialiased;letter-spacing:.005em;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;
+  background-image:linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px);
+  background-size:64px 64px;mask-image:radial-gradient(1100px 700px at 50% 0%,#000,transparent 78%);
+}
+.wrap{position:relative;z-index:1;max-width:1280px;margin:0 auto;padding:0 28px 90px}
+
+/* ---------- masthead ---------- */
+.mast{padding:64px 0 30px;border-bottom:1px solid var(--line2);margin-bottom:34px}
+.kicker{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--cy);margin-bottom:18px}
+.kicker::before{content:"";width:26px;height:1px;background:var(--grad)}
+h1{
+  margin:0 0 14px;font-family:var(--serif);font-weight:800;line-height:1.06;letter-spacing:-.02em;
+  font-size:clamp(38px,6.2vw,80px);background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.sub{color:var(--tx2);font-size:clamp(15px,1.5vw,18px);max-width:78ch;margin:0 0 22px}
+.meta{display:flex;flex-wrap:wrap;gap:9px}
+.chip{
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;color:var(--tx2);
+  background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px 13px;backdrop-filter:blur(8px);
+}
+.chip b{color:var(--tx);font-weight:600}
+.chip.live{border-color:rgba(93,242,160,.4);color:var(--gr)}
+.chip.live::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--gr);margin-right:7px;vertical-align:1px;box-shadow:0 0 0 3px rgba(93,242,160,.16)}
+
+/* ---------- stat strip ---------- */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:26px 0 40px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;backdrop-filter:blur(10px);box-shadow:var(--sh)}
+.stat .n{font-family:var(--mono);font-size:30px;font-weight:700;line-height:1;letter-spacing:-.02em}
+.stat .l{margin-top:7px;font-size:12.5px;color:var(--tx3);letter-spacing:.06em}
+.stat.c1 .n{color:var(--cy)}.stat.c2 .n{color:var(--vi)}.stat.c3 .n{color:var(--pk)}.stat.c4 .n{color:var(--gr)}
+
+/* ---------- layout ---------- */
+.grid{display:grid;grid-template-columns:250px minmax(0,1fr);gap:42px;align-items:start}
+nav.toc{position:sticky;top:22px;font-size:13px}
+nav.toc .lbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.22em;color:var(--tx3);text-transform:uppercase;margin-bottom:12px}
+nav.toc a{display:block;color:var(--tx2);text-decoration:none;padding:6px 0 6px 13px;border-left:1px solid var(--line);transition:.18s}
+nav.toc a:hover{color:var(--cy);border-left-color:var(--cy);padding-left:16px}
+nav.toc a span{font-family:var(--mono);color:var(--tx3);font-size:11px;margin-right:8px}
+
+/* ---------- sections ---------- */
+section{margin-bottom:56px;scroll-margin-top:20px}
+.sec-h{display:flex;align-items:baseline;gap:14px;margin-bottom:22px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.sec-h .no{font-family:var(--mono);font-size:12px;color:var(--cy);letter-spacing:.14em}
+.sec-h h2{margin:0;font-family:var(--serif);font-size:clamp(23px,3vw,31px);letter-spacing:-.01em}
+.sec-h .cnt{margin-left:auto;font-family:var(--mono);font-size:11.5px;color:var(--tx3)}
+
+/* ---------- article ---------- */
+article{
+  background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:var(--r);
+  padding:26px 28px 22px;margin-bottom:18px;box-shadow:var(--sh);transition:.22s;position:relative;overflow:hidden;
+}
+article::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--grad);opacity:.75}
+article:hover{border-color:rgba(255,255,255,.19);transform:translateY(-2px)}
+.a-h{display:flex;gap:13px;align-items:flex-start;margin-bottom:4px}
+.a-n{font-family:var(--mono);font-size:26px;font-weight:700;color:transparent;background:var(--grad);-webkit-background-clip:text;background-clip:text;line-height:1.15;min-width:34px}
+article h3{margin:0;font-size:clamp(17px,1.9vw,21.5px);line-height:1.44;letter-spacing:-.005em;font-weight:700}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 0}
+.tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;padding:3px 9px;border-radius:5px;border:1px solid var(--line);color:var(--tx3)}
+.tag.ok{border-color:rgba(93,242,160,.45);color:var(--gr);background:rgba(93,242,160,.08)}
+.tag.cross{border-color:rgba(77,227,255,.45);color:var(--cy);background:rgba(77,227,255,.08)}
+.tag.pend{border-color:rgba(255,202,107,.42);color:var(--am);background:rgba(255,202,107,.07)}
+.lede{
+  margin:16px 0 0;font-family:var(--serif);font-size:16.4px;line-height:1.86;color:#eef2fb;
+  border-left:2px solid rgba(169,123,255,.45);padding-left:17px;
+}
+.lede::first-letter{font-size:1.05em}
+.body{margin-top:16px;color:var(--tx2);font-size:14.6px}
+.body p{margin:0 0 12px}
+.body p:last-child{margin-bottom:0}
+.body strong{color:var(--tx);font-weight:650}
+.body ul{margin:10px 0 14px;padding-left:20px}
+.body li{margin-bottom:8px}
+.body li::marker{color:var(--cy)}
+.callout{
+  margin:16px 0 4px;padding:15px 17px;border-radius:12px;border:1px solid rgba(77,227,255,.22);
+  background:linear-gradient(135deg,rgba(77,227,255,.08),rgba(169,123,255,.06));
+}
+.callout .ct{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;color:var(--cy);text-transform:uppercase;margin-bottom:9px}
+table{width:100%;border-collapse:collapse;margin:14px 0 6px;font-size:13.6px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line2)}
+th{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--tx3);text-transform:uppercase;font-weight:500}
+td{color:var(--tx2)}
+td:first-child{color:var(--tx)}
+tbody tr:hover{background:rgba(255,255,255,.028)}
+.links{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line2);display:flex;flex-direction:column;gap:7px}
+.lk{font-family:var(--mono);font-size:12.3px;line-height:1.5;word-break:break-all}
+.lk .lt{color:var(--tx3);margin-right:8px;letter-spacing:.04em}
+.lk a{color:var(--cy);text-decoration:none;border-bottom:1px solid rgba(77,227,255,.3);transition:.16s}
+.lk a:hover{color:var(--pk);border-bottom-color:var(--pk)}
+
+/* ---------- overview ---------- */
+.ov{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:12px}
+.ovc{
+  background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:16px 17px;text-decoration:none;display:block;transition:.2s;
+}
+.ovc:hover{border-color:rgba(77,227,255,.42);transform:translateY(-2px);background:rgba(77,227,255,.05)}
+.ovc .top{display:flex;align-items:center;gap:9px;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--tx3);margin-bottom:8px}
+.ovc .num{color:var(--cy);font-weight:700}
+.ovc .cat{color:var(--vi)}
+.ovc h4{margin:0;font-size:14.6px;line-height:1.5;color:var(--tx);font-weight:600}
+
+/* ---------- tracking ---------- */
+.track{position:relative;padding-left:26px}
+.track::before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:1px;background:var(--line)}
+.ti{margin-bottom:20px;position:relative}
+.ti::before{content:"";position:absolute;left:-23px;top:8px;width:9px;height:9px;border-radius:50%;background:var(--grad);box-shadow:0 0 0 4px rgba(169,123,255,.13)}
+.ti .h{font-weight:700;font-size:15.4px;margin-bottom:5px}
+.ti .p{color:var(--tx2);font-size:14px}
+.ti .p b{color:var(--tx2)}
+.ti .nxt{color:var(--am);font-size:13.4px;margin-top:4px}
+
+/* ---------- notes ---------- */
+.notes{background:rgba(255,122,122,.05);border:1px solid rgba(255,122,122,.22);border-radius:var(--r);padding:24px 26px}
+.notes h2{font-family:var(--serif);font-size:22px;margin:0 0 14px;color:#ffd9d9}
+.notes ol{margin:0;padding-left:20px;color:var(--tx2);font-size:14.3px}
+.notes li{margin-bottom:11px}
+.notes li::marker{color:var(--rd)}
+.notes strong{color:#ffe6e6}
+
+/* ---------- platform chips ---------- */
+.plats{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:12px}
+.plat{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:16px 17px}
+.plat .pn{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;color:var(--pk);text-transform:uppercase;margin-bottom:8px}
+.plat p{margin:0;font-size:13.6px;color:var(--tx2)}
+
+/* ---------- footer ---------- */
+footer{margin-top:60px;padding-top:26px;border-top:1px solid var(--line2);display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center}
+footer p{margin:0;font-size:12.6px;color:var(--tx3);font-family:var(--mono)}
+.badge{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11.5px;color:var(--am);border:1px solid rgba(255,202,107,.35);background:rgba(255,202,107,.07);border-radius:999px;padding:6px 14px}
+
+@media(max-width:900px){
+  .grid{grid-template-columns:1fr;gap:24px}
+  nav.toc{position:static;display:none}
+  .wrap{padding:0 18px 60px}
+  .mast{padding:40px 0 24px}
+  article{padding:20px 18px}
+  table{font-size:12.6px}
+  th,td{padding:8px 8px}
+}
+@media print{
+  body{background:#fff;color:#111}
+  body::before{display:none}
+  h1{color:#111;-webkit-text-fill-color:#111}
+  article,.stat,.ovc,.notes{break-inside:avoid;border-color:#ccc;background:#fff;box-shadow:none}
+  .lede,.body,td{color:#222}
+  nav.toc{display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="mast">
+  <div class="kicker">Global AI Intelligence Daily · 第 044 期</div>
+  <h1>AI 早报<br>2027-01-01</h1>
+  <p class="sub">多源发现 → 线索筛选 → 原始资料核实 → 连续事件关联 → 重要性排序 → 分类报道。本期覆盖全球人工智能生态在主窗口（12-31 07:00 – 01-01 07:00，Asia/Shanghai）内首次公开的事件。</p>
+  <div class="meta">
+    <span class="chip live">检索执行窗口 <b>2026-12-31 07:00 – 2027-01-01 07:00 CST</b></span>
+    <span class="chip">主窗口 <b>2026-12-31 07:00 → 2027-01-01 07:00</b></span>
+    <span class="chip">读者 <b>开发者 / AI 工具用户 / 独立开发者</b></span>
+  </div>
+</header>
+
+<div class="stats">
+  <div class="stat c1"><div class="n">9</div><div class="l">本期条目 / TOTAL ITEMS</div></div>
+  <div class="stat c2"><div class="n">8</div><div class="l">新闻栏目 / SECTIONS</div></div>
+  <div class="stat c3"><div class="n">22</div><div class="l">可追溯来源 / SOURCES</div></div>
+  <div class="stat c4"><div class="n">5</div><div class="l">官方已确认 / CONFIRMED</div></div>
+</div>
+
+<div class="grid">
+
+<nav class="toc">
+  <div class="lbl">目录 / Contents</div>
+  <a href="#ov"><span>00</span>今日概览</a>
+  <a href="#s1"><span>01</span>要闻</a><a href="#s2"><span>02</span>开发生态</a><a href="#s3"><span>03</span>模型发布</a><a href="#s5"><span>05</span>技术与洞察</a><a href="#s6"><span>06</span>行业动态</a><a href="#s8"><span>08</span>前瞻与传闻</a><a href="#s9"><span>09</span>后续追踪</a><a href="#s10"><span>10</span>编辑备注</a>
+</nav>
+
+<main>
+
+<section id="ov">
+  <div class="sec-h"><span class="no">00</span><h2>今日概览</h2><span class="cnt">16 条 · 按重要性与栏目排列</span></div>
+  <div class="ov">
+    <a class="ovc" href="#s1-1"><div class="top"><span class="num">1</span><span class="cat">要闻</span></div><h4>SpaceX Super Intelligence 发布 Grok 5 beta：1.8T 参数环状 Transformer，官方对比表中 AA 智力指数 60，beta 期 API 半价</h4></a><a class="ovc" href="#s1-2"><div class="top"><span class="num">2</span><span class="cat">要闻</span></div><h4>The Verge 年度调查：AI 数据中心已成美国电力系统新主导者，Meta 路易斯安那项目扩容至 500 亿美元</h4></a><a class="ovc" href="#s2-1"><div class="top"><span class="num">3</span><span class="cat">模型发布</span></div><h4>River 发布 River-1-Base：2.66T 参数开放权重模型，每 token 激活 52.8B、原生 1M 上下文，官方称 4 人 60 天完成预训练</h4></a><a class="ovc" href="#s2-2"><div class="top"><span class="num">4</span><span class="cat">开发生态</span></div><h4>自变量机器人 WALL-B 进入电力运维场景：与云深处科技战略合作，四足移动操作机器人 Quanxta Q1 已在现场测试</h4></a><a class="ovc" href="#s3-1"><div class="top"><span class="num">5</span><span class="cat">开发生态</span></div><h4>流形空间披露具身智能 System 0–3 端云协同架构：PhyCoder 2.0 计划超 100B，Day0 适配国产芯片</h4></a><a class="ovc" href="#s5-1"><div class="top"><span class="num">6</span><span class="cat">技术与洞察</span></div><h4>CMU 提出 Latent Space Programming：不训练模型、在生成过程中改写内部状态，MiniMax-H3 在 Physics-IQ Verified 由 39.8% 升至 64.9%（研究团队自评）</h4></a><a class="ovc" href="#s5-2"><div class="top"><span class="num">7</span><span class="cat">技术与洞察</span></div><h4>arXiv 三篇：Web Agent 进度感知方法 MAPLE、应用科学基准 Newtonometry、生成式环境「集体漂移」Shared Drift</h4></a><a class="ovc" href="#s6-1"><div class="top"><span class="num">8</span><span class="cat">行业动态</span></div><h4>Manifold AI 流形空间完成超 3 亿元 A1 轮融资，累计融资超 10 亿元，估值超 10 亿美元</h4></a><a class="ovc" href="#s6-2"><div class="top"><span class="num">9</span><span class="cat">行业动态</span></div><h4>Meta AI 负责人 Alexandr Wang 录制言论引争议：称人类「太弱智」，并预测后 AI 社会中人类不再工作（事件日 12-30，72 小时回溯）</h4></a><a class="ovc" href="#s8-1"><div class="top"><span class="num">r1</span><span class="cat">前瞻与传闻 · 线索雷达</span></div><h4>ChatGPT Desktop 在「关闭训练与统计」开关下仍上传本地代码</h4></a><a class="ovc" href="#s8-2"><div class="top"><span class="num">r2</span><span class="cat">前瞻与传闻 · 线索雷达</span></div><h4>社区观察：Opus 5.5 被指「激进地检查许可证」</h4></a><a class="ovc" href="#s8-3"><div class="top"><span class="num">r3</span><span class="cat">前瞻与传闻 · 线索雷达</span></div><h4>百曜科技发布生命科学研发智能体 Halo，称国际双榜 SOTA</h4></a><a class="ovc" href="#s8-4"><div class="top"><span class="num">r4</span><span class="cat">前瞻与传闻 · 线索雷达</span></div><h4>威云创达 Day 0 支持 Sand.ai 新一代模型 MAGI-2 本地部署</h4></a><a class="ovc" href="#s8-5"><div class="top"><span class="num">r5</span><span class="cat">前瞻与传闻 · 线索雷达</span></div><h4>具身模型研究称 200+ 任务零样本泛化、效率为 GPT-Ada 的 89 倍</h4></a><a class="ovc" href="#s8-6"><div class="top"><span class="num">r6</span><span class="cat">前瞻与传闻 · 线索雷达</span></div><h4>Nimony 6.0.0 发布</h4></a><a class="ovc" href="#s8-7"><div class="top"><span class="num">r7</span><span class="cat">前瞻与传闻 · 线索雷达</span></div><h4>Claude 相关开源仓库「Sift Beacon Evidence」出现</h4></a>
+  </div>
+</section>
+
+<section id="s1">
+<div class="sec-h"><span class="no">01</span><h2>要闻</h2><span class="cnt">2 条 · 按重要性排列</span></div>
+<article id="s1-1">
+<div class="a-h"><div class="a-n">1</div><h3>SpaceX Super Intelligence 发布 Grok 5 beta：1.8T 参数环状 Transformer，官方对比表中 AA 智力指数 60，beta 期 API 半价</h3></div>
+<div class="tags"><span class="tag cross">官方已确认 · SpaceXSI 官方公告原文已取 + Simon Willison 转引交叉</span><span class="tag">2026-12-31 / 01-01 首次公开</span></div>
+<p class="lede">SpaceX Super Intelligence（SpaceXSI）12 月 31 日发布 Grok 5 beta，面向编码、工程与知识工作。官方公布的对比表中，Grok 5 Beta 在 Artificial Analysis Intelligence Index v5.1.1 上为 60 分，与 Gemini 4 Neon（59）、GPT-6.3 Astra（61）接近，低于 Claude Opus 5.6（65），高于自家上一代 Grok 4.7（34）。beta 期间 API 定价五折并提高用量上限，加入需申请。</p>
+<div class="body">
+<p>与通常的闭源前沿实验室不同，SpaceXSI 这次给出了较多训练侧细节。据 Simon Willison 转引公告原文：Grok 5 是一个 1.8 万亿参数的环状（looped）Transformer，在 100 万亿 tokens 上训练，使用其自研 C++ 训练栈，在 22 万张 NVIDIA GPU 上训练 11 天完成；公告还提到硬件利用率——每台 GB300 NVL72 机架额定功率 136 千瓦，Grok 5 训练期间机架中位功率达到额定的 86%，下一代模型的训练已跑到 91%。</p>
+<p>官方给出的编码类成绩包括：CodeBench 4.1 得分 67.5%（同表 GPT-6.3 Astra 为 67.7%、Gemini 4 Neon 65.4%、Claude Opus 5.6 63.9%、Claude Opus 5.5 58.1%）；Terminal-Bench 4.1 为 67.7%（Claude Opus 5.6 为 73.7%，高于 Grok 5）；SWE-Marathon v1.2 为 85.0%；FrontierSWE V2 为 71.9%；RSI FrontierRSI v1.2 为 83.44。公告同时展示了 3D 游戏演示（含 350+ 智能体的旧金山赛车游戏），并说明模型用于芯片设计、飞行软件与车辆仿真等方向。</p>
+<p>需要明确的是，以上全部为厂商公布或第三方榜单口径，本期未做独立复测；SWE-Marathon、FrontierSWE V2、RSI FrontierRSI 等基准均为较新的评测集，公开样本与可复现性有限，不宜据此外推通用能力排名。beta 的具体开放范围（API 型号 ID、速率限制、地区可用性）尚未在公告中列明。</p>
+</div>
+<div class="links">
+<div class="lk"><span class="lt">SpaceX Super Intelligence 官方公告：</span><a href="https://spacexsi.com/news/grok-5" target="_blank" rel="noopener">https://spacexsi.com/news/grok-5</a></div>
+<div class="lk"><span class="lt">Simon Willison 博客（含公告原文引用）：</span><a href="https://simonwillison.net/2026/Dec/31/grok-5-river-1/" target="_blank" rel="noopener">https://simonwillison.net/2026/Dec/31/grok-5-river-1/</a></div>
+</div>
+</article>
+<article id="s1-2">
+<div class="a-h"><div class="a-n">2</div><h3>The Verge 年度调查：AI 数据中心已成美国电力系统新主导者，Meta 路易斯安那项目扩容至 500 亿美元</h3></div>
+<div class="tags"><span class="tag cross">官方已确认 · The Verge 原文已取</span><span class="tag">2026-12-31 / 01-01 首次公开</span></div>
+<p class="lede">The Verge 记者 Justine Calma 12 月 31 日发布的年度报道梳理了 AI 数据中心与电力系统之间关系的反转：科技公司正在成为「电力掮客」。以 Meta 位于路易斯安那州农村的数据中心为例，项目年初预计年用电量将达新奥尔良全市的三倍，Entergy 原计划新建 3 座燃气电厂；如今项目规模从 270 亿美元膨胀至 500 亿美元，峰值用电需求达新奥尔良的四倍，Entergy 规划中的燃气电厂增至 10 座。</p>
+<div class="body">
+<p>报道的核心不是单个项目的数字，而是角色变化：过去公用事业公司按本地负荷增长规划发电与输电，如今生成式 AI 推动的超大规模数据中心直接改变了电力基建的路线图。Entergy 为该项目的配套燃气电厂规划从 3 座扩到 10 座，意味着为单一客户新建的燃机在区域电网中占据可观份额，而这类设施的服务周期可能长于数据中心本身。</p>
+<p>报道同时写到，科技公司自身的气候承诺与 AI 扩张之间存在张力——既承诺减排，又在推动新增化石燃料发电以满足自身负荷。文章也引述了受影响社区居民的表述（「我们无法想象将要发生的变化」），把电力成本与电网建设的影响落到具体人群。</p>
+<p>需要说明的是，文中的项目规模、用电倍数与电厂规划数字来自记者采访与文件信息，部分处于规划阶段而非已建成状态，不宜当作已兑现的用电量。本条为媒体深度报道，不是官方公告。</p>
+</div>
+<div class="links">
+<div class="lk"><span class="lt">The Verge 原文：</span><a href="https://www.theverge.com/report/1057753/ai-tech-data-center-influence-energy-electricity-grids" target="_blank" rel="noopener">https://www.theverge.com/report/1057753/ai-tech-data-center-influence-energy-electricity-grids</a></div>
+</div>
+</article>
+</section>
+<section id="s2">
+<div class="sec-h"><span class="no">02</span><h2>开发生态</h2><span class="cnt">2 条 · 按重要性排列</span></div>
+<article id="s2-1">
+<div class="a-h"><div class="a-n">3</div><h3>自变量机器人 WALL-B 进入电力运维场景：与云深处科技战略合作，四足移动操作机器人 Quanxta Q1 已在现场测试</h3></div>
+<div class="tags"><span class="tag cross">官方已确认 · river.ai 官方发布页原文已取 + Simon Willison 转引交叉</span><span class="tag">2026-12-31 / 01-01 首次公开</span></div>
+<p class="lede">据量子位 12 月 31 日报道，自变量机器人 12 月 30 日宣布与云深处科技达成战略合作，其通用具身大模型 WALL-B 新增电力运维场景。首款联合研发的四足智能移动操作机器人 Quanxta Q1 已在电力行业相关场景开展现场测试，任务包括理解现场环境、接受人类指令、生成动作并执行开柜门、按按钮、拧旋钮等精细化操作。</p>
+<div class="body">
+<p>WALL-B 此前已在家庭服务、物流分拣等场景验证过通用泛化能力，此次扩展到电力运维属于专业工种场景。报道提到 WALL-B 的适配范围同时覆盖不同形态的机器人，且不挑厂商——这正是自变量此前两天（12 月 28 日）更新「衍进」平台、以 MaaS（模型即服务）方式向行业开放具身大模型能力的一部分。</p>
+<p>可用的实用信息是：合作方与产品名明确（自变量 × 云深处科技，Quanxta Q1），以及能力已进入真实工业现场测试而非仅实验室演示。但报道未披露现场测试的任务数量、成功率、单次操作时长与人工接管率，也没有给出 Quanxta Q1 的量产与交付时间表，因此不能据此判断工程可用性。</p>
+</div>
+<div class="links">
+<div class="lk"><span class="lt">量子位报道：</span><a href="https://www.qbitai.com/2026/12/520408.html" target="_blank" rel="noopener">https://www.qbitai.com/2026/12/520408.html</a></div>
+</div>
+</article>
+<article id="s2-2">
+<div class="a-h"><div class="a-n">4</div><h3>流形空间披露具身智能 System 0–3 端云协同架构：PhyCoder 2.0 计划超 100B，Day0 适配国产芯片</h3></div>
+<div class="tags"><span class="tag warn">单一来源 · 量子位报道已取 · 现场测试指标未披露</span><span class="tag">2026-12-31 / 01-01 首次公开</span><span class="tag">官方口径 · 未独立验证</span></div>
+<p class="lede">量子位 12 月 31 日报道，具身智能公司 Manifold AI 流形空间披露其 System 0–3 端云协同架构：System 1 为 WorldScape Policy、System 2 为 PhyCoder、System 3 为自研世界模型 WorldScape。公司计划 2027 年第一季度发布两款更大参数量的物理智能基础模型，其中 PhyCoder 2.0 参数量将超过 100B、PhyCoder 2.0 flash 超过 30B，并实现对国产芯片的 Day0 适配。</p>
+<div class="body">
+<p>架构分层的逻辑是「让每一次真实经历都成为大规模实验的起点」：System 3 作为可学习的模拟环境（世界模型），用算力并行验证大量决策，补足真实世界时间无法压缩的瓶颈；System 1 负责把策略落到真实机器人，System 2 的 PhyCoder 则承担代码与控制层面的能力。官方称已将数十万段真实数据用于该体系训练。</p>
+<p>对开发者与采购方有实际意义的两点是参数规模与硬件口径：PhyCoder 2.0 超 100B、flash 版超 30B 的分层，意味着可以按算力预算选择档位；「Day0 适配国产芯片」指芯片发布后即可支持部署，而非事后移植。官方称模型已在训练、loss 稳定下降，但未公布训练数据规模、基准成绩与开源计划。</p>
+</div>
+<div class="links">
+<div class="lk"><span class="lt">量子位报道：</span><a href="https://www.qbitai.com/2026/12/520317.html" target="_blank" rel="noopener">https://www.qbitai.com/2026/12/520317.html</a></div>
+</div>
+</article>
+</section>
+<section id="s3">
+<div class="sec-h"><span class="no">03</span><h2>模型发布</h2><span class="cnt">1 条 · 按重要性排列</span></div>
+<article id="s3-1">
+<div class="a-h"><div class="a-n">5</div><h3>River 发布 River-1-Base：2.66T 参数开放权重模型，每 token 激活 52.8B、原生 1M 上下文，官方称 4 人 60 天完成预训练</h3></div>
+<div class="tags"><span class="tag warn">单一来源 · 量子位报道已取 · 官方口径未独立验证</span><span class="tag">2026-12-31 / 01-01 首次公开</span><span class="tag">官方口径 · 未独立验证</span></div>
+<p class="lede">River 团队 12 月 31 日发布 River-1-Base，一个 2.66 万亿总参数、每 token 激活 528 亿参数的高稀疏开放权重基础模型，原生上下文 100 万 token。官方称该模型由 4 人团队在约 60 天内完成预训练，训练效率达 57.3% MFU（2,304 张 GB300），权重已在 Hugging Face 开放，许可仅要求下游模型名称保留「River」。</p>
+<div class="body">
+<p>按 River 公布的技术规格：总参数 2.66T、激活 52.8B，对应 50.4 倍稀疏度，每层 1,536 个路由专家（top-16）、0 个稠密层、总计 62 层；预训练 15.42 万亿 tokens，估算算力 4.88×10²⁴ FLOPs；2,304 张 GB300 上达成 57.3% MFU（峰值 57.7%），24 小时稳态中位 goodput 97.7%，快照重载约 500 毫秒。官方称在自有私有评测集（2026 年 12 月）上，River-1-Base 优于使用 2 至 10 倍预训练算力的 base 与后训练模型——该对比使用的是其私有评测集与估算的 tokens 预算，无法外部复现。</p>
+<p>成本口径方面，据 Simon Willison 转引，该次训练消耗约 138 万 GB300 GPU 小时，按 5.45 美元/小时的市场价约合 750 万美元（按稳态速度约 600 万美元）。River 的公开权重体积约 5.32 TB，团队称开放许可仅要求下游模型在名称中保留「River」字样，并提供 River API 用于后训练协作。River 的 CEO 兼联合创始人 Igor Babuschkin 为 xAI 联合创始人出身。</p>
+<p>值得注意的是 River 公布的稀疏度横向表：DeepSeek-V4.1 Flash 为 749B/16B（46.8×）、Kimi K3.1 Pro 为 2.78T/104B（26.9×）、Qwen3.8-Max 为 2.40T/95B（25.3×）、DeepSeek-V4 Pro 为 1.60T/49B（32.7×）。该表为 River 自行整理，来源标注为各模型公开的 config.json 与技术报告。</p>
+</div>
+<div class="links">
+<div class="lk"><span class="lt">River 官方发布页：</span><a href="https://river.ai/river-1-base" target="_blank" rel="noopener">https://river.ai/river-1-base</a></div>
+<div class="lk"><span class="lt">Simon Willison 博客：</span><a href="https://simonwillison.net/2026/Dec/31/grok-5-river-1/" target="_blank" rel="noopener">https://simonwillison.net/2026/Dec/31/grok-5-river-1/</a></div>
+</div>
+</article>
+</section>
+
+<section id="s5">
+<div class="sec-h"><span class="no">05</span><h2>技术与洞察</h2><span class="cnt">2 条 · 按重要性排列</span></div>
+<article id="s5-1">
+<div class="a-h"><div class="a-n">6</div><h3>CMU 提出 Latent Space Programming：不训练模型、在生成过程中改写内部状态，MiniMax-H3 在 Physics-IQ Verified 由 39.8% 升至 64.9%（研究团队自评）</h3></div>
+<div class="tags"><span class="tag warn">单一来源 · MarkTechPost 报道已取 · 研究团队自评，代码未公开</span><span class="tag">2026-12-31 / 01-01 首次公开</span></div>
+<p class="lede">卡内基梅隆大学团队提出 Latent Space Programming（LSP）：一种无需训练的方法，由一个前沿 LLM 写代码，在生成模型运行过程中改写其内部状态，权重保持冻结。MarkTechPost 报道，团队称开源权重的 MiniMax-H3 在 Physics-IQ Verified 上的成绩由 39.8% 提升到 64.9%，其中视频到视频最好成绩 72.2%（对比 Odyssey-3 Pro 的 66.1%）。</p>
+<div class="body">
+<p>LSP 的运作是一个闭环：LLM 写出潜在空间程序、执行、检查输出、再修改代码。在视频模型中，可被改写的状态包括编码器特征（在空间或时间上平移，以移动镜头或物体）、含噪潜变量（在采样中对选定区域重新加噪或精修）。方法前提是模型内部状态可读可写，因此不适用于只返回成品的闭源 API。</p>
+<p>研究团队自评结果还包括：MiniMax-H3 稠密参数量 33B，生成片段 4 至 15 秒，token 上下文未披露；仿真 GR00T N1.6 取杯任务成功率由 5.5% 提升到 14.25%，同时该任务也是其表现最差的一项。</p>
+<p>阅读时需要留意三点：其一，数字为研究团队自行评测，MarkTechPost 已注明「自评结果、成本未披露、代码尚未公开」，本期未取得论文原文与代码，无法独立验证；其二，MiniMax-H3 是 MiniMax 自身的开源权重模型，与该研究存在同源利益关系，引用时更应视为厂商关联方的单方结论；其三，「Physics-IQ Verified」为该团队使用的评测口径，样本与评分规则未在报道中展开。</p>
+</div>
+<div class="links">
+<div class="lk"><span class="lt">MarkTechPost 报道：</span><a href="https://www.marktechpost.com/2026/12/31/cmu-latent-space-programming-minimax-h3/" target="_blank" rel="noopener">https://www.marktechpost.com/2026/12/31/cmu-latent-space-programming-minimax-h3/</a></div>
+</div>
+</article>
+<article id="s5-2">
+<div class="a-h"><div class="a-n">7</div><h3>arXiv 三篇：Web Agent 进度感知方法 MAPLE、应用科学基准 Newtonometry、生成式环境「集体漂移」Shared Drift</h3></div>
+<div class="tags"><span class="tag cross">官方已确认 · arXiv 原文与摘要已取</span><span class="tag">2026-12-31 / 01-01 首次公开</span></div>
+<p class="lede">arXiv 在 12 月 31 日集中出现三篇与「Agent 如何被评测」相关的论文。MAPLE 针对 Web Agent 缺乏任务进度意识导致的失败，给出无需训练模型的加性方法；Newtonometry 提出 41 项由在职科学家与工程师撰写的应用科学任务基准，36 个模型配置中最高通过率仅 40.7%；Shared Drift 则给出量化证据——由 8 个模型构建的 14 个环境在判定上「一起漂移」。</p>
+<div class="body">
+<p>MAPLE（arXiv:2612.49652）指出当前 SOTA Web Agent 失败率高、落后于人类，原因是贪心推理没有对「哪些关键步骤已完成、哪些仍待完成」的显式感知，常导致跳步与轨迹震荡；其做法由 MetA-PLan 引导的动作生成与 sElection 组成，代码已开源。</p>
+<p>Newtonometry（arXiv:2612.49532）的每个任务配一个文件夹（数据、图纸、代码、邮件），且多数文件夹里「有问题或误导」；Agent 产出由 agentic judge 按作者评分卡检查，达到至少 95% 准则才算通过一次尝试。结果是：36 个模型配置中最高的 GPT 6.3 Astra 通过率 40.7%，中位数仅 5.3%，10 项任务无人通过；公开的两个完整任务上，领先模型通常能发现数据有问题，但仍有部分模型「照样用了」。</p>
+<p>Shared Drift（arXiv:2612.49496）把基准维护版与生成版的判定差异定义为「漂移」，无需人工标注即可度量保真度：6 家厂商的 8 个模型构建了 6 类共 14 个环境，对 13,409 个留出答案做出判定，结论是 8 个构建者约等于 1.5 个独立构建者，多数投票不优于最佳单一构建者。三篇对「用 Agent 生成评测环境」这条做法的可靠性给出了直接约束。</p>
+</div>
+<div class="links">
+<div class="lk"><span class="lt">MAPLE：</span><a href="https://arxiv.org/abs/2612.49652" target="_blank" rel="noopener">https://arxiv.org/abs/2612.49652</a></div>
+<div class="lk"><span class="lt">Newtonometry：</span><a href="https://arxiv.org/abs/2612.49532" target="_blank" rel="noopener">https://arxiv.org/abs/2612.49532</a></div>
+<div class="lk"><span class="lt">Shared Drift：</span><a href="https://arxiv.org/abs/2612.49496" target="_blank" rel="noopener">https://arxiv.org/abs/2612.49496</a></div>
+</div>
+</article>
+</section>
+<section id="s6">
+<div class="sec-h"><span class="no">06</span><h2>行业动态</h2><span class="cnt">2 条 · 按重要性排列</span></div>
+<article id="s6-1">
+<div class="a-h"><div class="a-n">8</div><h3>Manifold AI 流形空间完成超 3 亿元 A1 轮融资，累计融资超 10 亿元，估值超 10 亿美元</h3></div>
+<div class="tags"><span class="tag warn">单一来源 · 量子位报道已取 · 未见公司或投资方通稿</span><span class="tag">2026-12-31 / 01-01 首次公开</span></div>
+<p class="lede">据量子位 12 月 31 日报道，具身智能公司 Manifold AI 流形空间宣布完成超 3 亿元 A1 轮融资。新股东包括中关村科学城基金、北京市信息产业基金、北京市人工智能基金与某上市公司，英诺基金、锦秋基金、同创伟业、达泰资本等老股东超额追加。公司称累计融资超 10 亿元，估值超 10 亿美元。</p>
+<div class="body">
+<p>资金用途被明确指向两条线：物理智能模型的 Scaling，以及构建国产「具身 Astra」模型。公司称目前自研体系已覆盖 System 1（WorldScape Policy）、System 2（PhyCoder）、System 3（WorldScape）三层，并计划在 2027 年第一季度发布 PhyCoder 2.0（超 100B）与 PhyCoder 2.0 flash（超 30B），实现国产芯片 Day0 适配。</p>
+<p>需要标注的口径问题：本条为单一媒体报道，未见公司官方通稿、投资方公告或工商变更信息的独立确认，融资金额、估值与投资方名单均应视为「据报道」口径；「超 10 亿美元估值」属未上市融资的各方说法，缺少定价依据，本期不做估值推测。A1 轮的具体交割时间与交割条件未披露。</p>
+</div>
+<div class="links">
+<div class="lk"><span class="lt">量子位报道：</span><a href="https://www.qbitai.com/2026/12/520317.html" target="_blank" rel="noopener">https://www.qbitai.com/2026/12/520317.html</a></div>
+</div>
+</article>
+<article id="s6-2">
+<div class="a-h"><div class="a-n">9</div><h3>Meta AI 负责人 Alexandr Wang 录制言论引争议：称人类「太弱智」，并预测后 AI 社会中人类不再工作（事件日 12-30，72 小时回溯）</h3></div>
+<div class="tags"><span class="tag cross">多源交叉 · The Verge 原文 + 量子位转述已取 · 事件日在窗口外</span><span class="tag">2026-12-31 / 01-01 首次公开</span></div>
+<p class="lede">据 The Verge 12 月 30 日报道（量子位 12 月 31 日中文转述），Meta 的 AI 负责人在一段录制内容中称人类「太弱智」，并预测在后 AI 社会中人类将不再工作。该条按事件首次公开时间落在本期 24 小时窗口之外，按 72 小时回溯收录。</p>
+<div class="body">
+<p>这条报道在 12 月 30 日进入公共视野（Verge 页面时间 12 月 30 日 06:44 UTC+8，早于本期窗口起点不足 2 小时，故上期未及收录），12 月 31 日由量子位转述后在中文圈再次扩散。对读者有意义的信息是：一位头部实验室的 AI 负责人对「人类在 AI 时代的角色」给出了公开且强硬的表述，这类言论通常会影响公司对外沟通口径与开发者社区情绪。</p>
+<p>同时需要说明三点局限：其一，本期只取到第三方报道与转述，未取得该段录制的完整上下文，也未见当事人或 Meta 的正式说明；其二，该表述属个人观点，不能等同于公司立场或产品路线；其三，事件本身未附带可核查的技术参数或产品变更，因此本期不把它写成模型或组织架构变动。</p>
+</div>
+<div class="links">
+<div class="lk"><span class="lt">The Verge 报道：</span><a href="https://www.theverge.com/ai-artificial-intelligence/1063402/meta-ai-alexandr-wang-recording" target="_blank" rel="noopener">https://www.theverge.com/ai-artificial-intelligence/1063402/meta-ai-alexandr-wang-recording</a></div>
+<div class="lk"><span class="lt">量子位转述：</span><a href="https://www.qbitai.com/2026/12/520409.html" target="_blank" rel="noopener">https://www.qbitai.com/2026/12/520409.html</a></div>
+</div>
+</article>
+</section>
+
+<section id="s8">
+<div class="sec-h"><span class="no">08</span><h2>前瞻与传闻</h2><span class="cnt">7 条 · 按重要性排列</span></div>
+<article id="s8-1">
+<div class="a-h"><div class="a-n">10</div><h3>ChatGPT Desktop 在「关闭训练与统计」开关下仍上传本地代码</h3></div>
+<div class="tags"><span class="tag warn">单一来源 · 未核实</span><span class="tag">2026-12-31 / 01-01 首次公开</span></div>
+<p class="lede">（2026-12-31）—— 独立博客实测结论，未见 OpenAI 官方说明。<a href="https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass" target="_blank" rel="noopener">https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass</a> ｜ 单一来源 · 未核实</p>
+</article>
+<article id="s8-2">
+<div class="a-h"><div class="a-n">11</div><h3>社区观察：Opus 5.5 被指「激进地检查许可证」</h3></div>
+<div class="tags"><span class="tag warn">单一来源 · 未核实</span><span class="tag">2026-12-31 / 01-01 首次公开</span></div>
+<p class="lede">（2026-01-01 06:33 CST）—— 社区讨论帖，指向 Claude 生态内的许可证合规行为。<a href="https://news.ycombinator.com/item?id=51139671" target="_blank" rel="noopener">https://news.ycombinator.com/item?id=51139671</a> ｜ 单一来源 · 社区线索</p>
+</article>
+<article id="s8-3">
+<div class="a-h"><div class="a-n">12</div><h3>百曜科技发布生命科学研发智能体 Halo，称国际双榜 SOTA</h3></div>
+<div class="tags"><span class="tag warn">单一来源 · 未核实</span><span class="tag">2026-12-31 / 01-01 首次公开</span></div>
+<p class="lede">（2026-12-31 13:21 CST）—— 量子位报道的厂商宣称，未见评测方法说明。<a href="https://www.qbitai.com/2026/12/520306.html" target="_blank" rel="noopener">https://www.qbitai.com/2026/12/520306.html</a> ｜ 单一来源 · 厂商宣称</p>
+</article>
+<article id="s8-4">
+<div class="a-h"><div class="a-n">13</div><h3>威云创达 Day 0 支持 Sand.ai 新一代模型 MAGI-2 本地部署</h3></div>
+<div class="tags"><span class="tag warn">单一来源 · 未核实</span><span class="tag">2026-12-31 / 01-01 首次公开</span></div>
+<p class="lede">（2026-12-31 11:16 CST）—— 集成商侧公告。<a href="https://www.qbitai.com/2026/12/520260.html" target="_blank" rel="noopener">https://www.qbitai.com/2026/12/520260.html</a> ｜ 单一来源 · 未核实</p>
+</article>
+<article id="s8-5">
+<div class="a-h"><div class="a-n">14</div><h3>具身模型研究称 200+ 任务零样本泛化、效率为 GPT-Ada 的 89 倍</h3></div>
+<div class="tags"><span class="tag warn">单一来源 · 未核实</span><span class="tag">2026-12-31 / 01-01 首次公开</span></div>
+<p class="lede">（2026-12-31 11:41 CST）—— 报道未给出任务集与对照口径。<a href="https://www.qbitai.com/2026/12/520277.html" target="_blank" rel="noopener">https://www.qbitai.com/2026/12/520277.html</a> ｜ 单一来源 · 未核实</p>
+</article>
+<article id="s8-6">
+<div class="a-h"><div class="a-n">15</div><h3>Nimony 6.0.0 发布</h3></div>
+<div class="tags"><span class="tag warn">单一来源 · 未核实</span><span class="tag">2026-12-31 / 01-01 首次公开</span></div>
+<p class="lede">（2027-01-01 00:22 CST）—— Haskell 工具链版本更新。<a href="https://nimony.org/version_6_0_0.html" target="_blank" rel="noopener">https://nimony.org/version_6_0_0.html</a> ｜ 单一来源 · 未核实</p>
+</article>
+<article id="s8-7">
+<div class="a-h"><div class="a-n">16</div><h3>Claude 相关开源仓库「Sift Beacon Evidence」出现</h3></div>
+<div class="tags"><span class="tag warn">单一来源 · 未核实</span><span class="tag">2026-12-31 / 01-01 首次公开</span></div>
+<p class="lede">（2027-01-01 00:22 CST）—— 社区个人仓库，内容与用途未核实。<a href="https://github.com/DavidBellamy/claude-sift-beacon-evidence" target="_blank" rel="noopener">https://github.com/DavidBellamy/claude-sift-beacon-evidence</a> ｜ 单一来源 · 社区线索</p>
+</article>
+</section>
+<section id="s9">
+<div class="sec-h"><span class="no">09</span><h2>后续追踪</h2><span class="cnt">连续事件</span></div>
+<article class="track">
+<div class="a-h"><div class="a-n">→</div><h3><strong>Grok 5 beta</strong>：官方已公布模型规格、AA 对比表与 beta 政策（API 五折、提高用量上限、需申请）</h3></div>
+<p class="lede">本期新增 1.8T 环状 Transformer、100T tokens、22 万 GPU 训练 11 天等训练细节</p>
+<div class="body"><p>下一步关注 beta 开放范围、API 型号 ID 与速率限制、是否开放权重，以及第三方在 Terminal-Bench、SWE-Marathon 等新基准上的复现结果。</p></div>
+</article>
+<article class="track">
+<div class="a-h"><div class="a-n">→</div><h3><strong>River-1-Base</strong>：官方已发布 2.66T 开放权重模型与私有评测对比</h3></div>
+<p class="lede">本期新增训练成本口径（约 138 万 GB300 GPU 小时、约 750 万美元市场价折算）与开放许可要求（名称保留「River」）</p>
+<div class="body"><p>下一步关注 Hugging Face 权重实际下载可用性、后续 instruct 版本是否进入 OpenRouter 等推理平台，以及社区复现其 57.3% MFU 说法。</p></div>
+</article>
+<article class="track">
+<div class="a-h"><div class="a-n">→</div><h3><strong>流形空间（Manifold AI）</strong>：此前为新融资传闻</h3></div>
+<p class="lede">本期据报道确认 A1 轮超 3 亿元、累计超 10 亿元、估值超 10 亿美元，并给出 PhyCoder 2.0（&gt;100B）与 flash（&gt;30B）的 2027 年 Q1 计划</p>
+<div class="body"><p>下一步关注公司或投资方是否发出正式通稿，以及 Q1 是否如期发布与国产芯片 Day0 适配的实测。</p></div>
+</article>
+<article class="track">
+<div class="a-h"><div class="a-n">→</div><h3><strong>Gemini 代码失窃案</strong>：Google 已披露攻击者取走代码副本、无模型篡改与数据访问迹象，FT 报道 FBI 介入</h3></div>
+<p class="lede">本期无实质新增</p>
+<div class="body"><p>下一步关注 Google 是否就「权重是否被取走」给出明确说明。</p></div>
+</article>
+<article class="track">
+<div class="a-h"><div class="a-n">→</div><h3><strong>CMU Latent Space Programming</strong>：本期首次出现</h3></div>
+<p class="lede">团队自评 MiniMax-H3 在 Physics-IQ Verified 由 39.8% 升至 64.9%</p>
+<div class="body"><p>下一步关注论文原文与代码是否公开、成本披露，以及是否有独立第三方复现。</p></div>
+</article>
+</section>
+<section id="s10">
+<div class="sec-h"><span class="no">10</span><h2>编辑备注</h2><span class="cnt">采集限制与口径</span></div>
+<div class="body">
+<p>1. <strong>检索窗口与覆盖说明</strong>：本期目标窗口为 2026-12-31 07:00 — 2027-01-01 07:00（Asia/Shanghai），24 小时，非补跑期。收录以各源站页面自身标注的发布时间为准：SpaceXSI 公告与 river.ai 发布页均为 12 月 31 日；The Verge 报道页面标注 12 月 31 日 12:00 UTC（20:00 CST）；MarkTechPost 的 LSP 报道标注 12 月 31 日 17:58 UTC（01-01 01:58 CST）；arXiv 三篇的提交时间分别为 12-31 03:03 UTC、01:08 UTC、12-30 23:48 UTC（分别落在 11:03、09:08、07:48 CST）。第 9 条（Alexandr Wang 言论）事件日为 12 月 30 日，明确按 72 小时回溯收录并已标注；12 月 31 日的中文转述本身在窗口内。</p>
+<p>2. <strong>元旦假期覆盖偏差</strong>：2027 年 1 月 1 日为元旦，多数英文媒体在窗口内发布量明显偏低，本期完整条目数量少于常规期（9 条）。GitHub Blog 的 12 月 31 日年度盘点（Top blog posts of 2026）在上期（EP043）已作为雷达收录，本期不重复。Hugging Face Blog 的 12 月 30 日「Agentic Resource Discovery 1.0 and Banyan」落在上期窗口内，本期按历史去重规则不重复展开。</p>
+<p>3. <strong>NotebookLM 网关熔断，已降级出稿</strong>：工具网关会话建立成功（session <code>02f973b0-253f-4f1d-89c8-b1dde82ed388</code>），但 <code>notebooklm-server-info</code>、<code>notebooklm-notebook-list</code>、<code>firecrawl-firecrawl-search</code> 三个上游工具均返回 <code>Tool not available</code>（同一确定性失败，上游 <code>http://100.64.0.18:3000/mcp/superpower</code>）。按 13.5 条「退避重试 1 次后立即熔断」，更换工具重试仍为同一错误，已停止调用，降级为直接检索 + 人工草拟，未阻断出稿。本期正文的事实基础为直接抓取的原始页面与一手 RSS／arXiv API，不含 NotebookLM 生成的结论。恢复网关能力需工具侧处理人介入（本项为本期唯一未达「强依赖 notebooklm」口径的环节，已在此如实标注）。</p>
+<p>4. <strong>不可达与未覆盖源站</strong>：techcrunch.com 的 AI 分类 RSS 与 reddit.com/r/LocalLLaMA 的 RSS 本次抓取失败；Mistral、Meta AI、机器之心、DeepSeek、Qwen 官方博客的 RSS 在窗口内无新增条目；qbitai、arxiv、simonwillison、githubblog、verge、mtpost、huggingface、googleai_blog 等源正常读取。本期条目全部来自可达源，未使用付费墙来源（The Information 等 403 站点本期未作为来源）。</p>
+<p>5. <strong>口径声明</strong>：本期所有厂商数字（Grok 5 的 AA 指数与各基准分数、River-1-Base 的参数／MFU／goodput／成本、CMU 团队自评的 Physics-IQ 成绩、Manifold 融资与估值、Verge 报道中的用电与电厂规划）均按发布方或报道方口径表述，未写成已独立验证的事实；官方宣称数据一律标注「官方称」或「研究团队自评」；财务与估值数字保留原文口径，不做推算或补充解读。</p>
+</div></section>
+
+</main>
+</div>
+</div>
+</body>
+</html>
